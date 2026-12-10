@@ -5,7 +5,7 @@ import { createUI } from './ui/app.js';
 const params = new URLSearchParams(location.search);
 const reducedMotion = params.has('motion') ? params.get('motion') === 'reduce' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-const load = (name) => fetch(new URL(`./data/${name}?v=2`, import.meta.url)).then((r) => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json(); });
+const load = (name) => fetch(new URL(`./data/${name}?v=3`, import.meta.url)).then((r) => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json(); });
 
 const [data, strings] = await Promise.all([load('features.json'), load('i18n.json')]);
 // Russian is the default; ?lang= or an earlier choice in the switcher overrides it.
