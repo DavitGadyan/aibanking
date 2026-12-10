@@ -8,8 +8,10 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 const load = (name) => fetch(new URL(`./data/${name}`, import.meta.url)).then((r) => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json(); });
 
 const [data, strings] = await Promise.all([load('features.json'), load('i18n.json')]);
-const wanted = params.get('lang') || store.get('bank.lang') || (navigator.language || 'en').slice(0, 2);
-const lang = strings[wanted] ? wanted : 'en';
+// Russian is the default; ?lang= or an earlier choice in the switcher overrides it.
+const DEFAULT_LANG = 'ru';
+const wanted = params.get('lang') || store.get('bank.lang') || DEFAULT_LANG;
+const lang = strings[wanted] ? wanted : DEFAULT_LANG;
 
 let stage = null, bank = null, fx = null;
 let hoverId = null, pinnedId = null, activeId = null, holding = false, clearTimer = 0;

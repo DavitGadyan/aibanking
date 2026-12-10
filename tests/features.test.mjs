@@ -1,5 +1,5 @@
 // Data checks, in the spirit of Andon's "35 of 35 lights" test: every product
-// is wired to a zone, a screen, an icon and both languages.
+// is wired to a zone, a screen, an icon and every language.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -9,7 +9,7 @@ const root = new URL('../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
 const data = JSON.parse(read('web/data/features.json'));
 const strings = JSON.parse(read('web/data/i18n.json'));
-const LANGS = ['en', 'ru'];
+const LANGS = ['en', 'ru', 'hy'];
 
 test('twelve products, each with its own zone', () => {
   assert.equal(data.features.length, 12);
@@ -19,7 +19,7 @@ test('twelve products, each with its own zone', () => {
   assert.deepEqual([...new Set(data.features.map((f) => f.zone))].sort(), [...zoneIds].sort());
 });
 
-test('every product has the four stages, in order, in both languages', () => {
+test('every product has the four stages, in order, in every language', () => {
   for (const f of data.features) for (const lang of LANGS) {
     for (const key of ['title', 'tagline', 'control']) assert.ok(f[key][lang]?.trim(), `${f.id}.${key}.${lang}`);
     assert.deepEqual(f.scenario[lang].map((s) => s.stage), STAGES, `${f.id}.scenario.${lang}`);
@@ -56,10 +56,12 @@ test('zones do not overlap, and indoor zones sit inside the building', () => {
   }
 });
 
-test('both languages have the same interface strings, and the page uses only known keys', () => {
+test('every language has the same interface strings and a switcher button, and the page uses only known keys', () => {
   const keys = (o, p = '') => Object.entries(o).flatMap(([k, v]) => (typeof v === 'object' ? keys(v, `${p}${k}.`) : [`${p}${k}`]));
-  assert.deepEqual(keys(strings.en).sort(), keys(strings.ru).sort());
+  assert.deepEqual(Object.keys(strings).sort(), [...LANGS].sort());
+  for (const lang of LANGS) assert.deepEqual(keys(strings[lang]).sort(), keys(strings.en).sort(), lang);
   const html = read('index.html');
+  for (const lang of LANGS) assert.ok(html.includes(`data-lang="${lang}"`), `no switcher button for ${lang}`);
   for (const [, key] of html.matchAll(/data-t(?:-aria)?="([^"]+)"/g)) assert.ok(keys(strings.en).includes(key), `index.html uses unknown key ${key}`);
 });
 

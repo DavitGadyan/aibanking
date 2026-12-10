@@ -1,9 +1,9 @@
 {
   "en": {
-    "docTitle": "AI Bank Platform: one platform, every desk",
-    "brand": "AI Bank Platform",
-    "title1": "The AI-powered bank,",
-    "title2": "one platform for every desk.",
+    "docTitle": "Centralized AI Platform",
+    "brand": "Centralized AI Platform",
+    "title1": "Centralized AI Platform",
+    "title2": "for every desk of the bank.",
     "lede": "Twelve AI products on one secure platform. Hover a part of the bank to see what happens there and how the system responds.",
     "sceneLabel": "3D model of a bank branch with twelve AI products",
     "hint": "Hover a zone to see a worked example. Click to keep it open. Drag to turn, scroll to zoom.",
@@ -26,10 +26,10 @@
     "resetView": "Reset view"
   },
   "ru": {
-    "docTitle": "Единая AI-платформа для банка",
-    "brand": "AI-платформа банка",
-    "title1": "Банк на основе AI:",
-    "title2": "одна платформа для всех задач.",
+    "docTitle": "Централизованная AI-платформа",
+    "brand": "Централизованная AI-платформа",
+    "title1": "Централизованная AI-платформа",
+    "title2": "для всех задач банка.",
     "lede": "Двенадцать AI-продуктов на единой защищённой платформе. Наведите курсор на часть банка, чтобы увидеть, что там происходит и как реагирует система.",
     "sceneLabel": "3D-модель отделения банка с двенадцатью AI-продуктами",
     "hint": "Наведите на зону, чтобы увидеть пример. Нажмите, чтобы закрепить. Перетаскивайте для поворота, прокручивайте для масштаба.",
@@ -50,5 +50,31 @@
     "zoomIn": "Приблизить",
     "zoomOut": "Отдалить",
     "resetView": "Сбросить вид"
+  },
+  "hy": {
+    "docTitle": "Կենտրոնացված AI հարթակ",
+    "brand": "Կենտրոնացված AI հարթակ",
+    "title1": "Կենտրոնացված AI հարթակ",
+    "title2": "բանկի բոլոր խնդիրների համար։",
+    "lede": "Տասներկու AI պրոդուկտ մեկ պաշտպանված հարթակում։ Պահեք կուրսորը բանկի որևէ հատվածի վրա՝ տեսնելու, թե ինչ է կատարվում այնտեղ և ինչպես է արձագանքում համակարգը։",
+    "sceneLabel": "Բանկի մասնաճյուղի 3D մոդել՝ տասներկու AI պրոդուկտով",
+    "hint": "Պահեք կուրսորը գոտու վրա՝ օրինակը տեսնելու համար։ Սեղմեք՝ այն բաց պահելու համար։ Քաշեք՝ պտտելու, ոլորեք՝ մասշտաբը փոխելու համար։",
+    "rolloutTitle": "Փուլային ներդրում",
+    "illustrative": "Ցուցադրական օրինակ",
+    "replay": "Կրկնել",
+    "close": "Փակել",
+    "products": "Պրոդուկտներ",
+    "langLabel": "Լեզու",
+    "stage": {
+      "event": "Ինչ է կատարվում",
+      "detect": "AI-ն հայտնաբերում է",
+      "act": "Համակարգը գործում է",
+      "human": "Որոշում է մարդը"
+    },
+    "noWebgl": "3D բանկը ցուցադրելու համար անհրաժեշտ է WebGL։ Ստորև պրոդուկտների ցանկն աշխատում է առանց դրա։",
+    "viewLabel": "Տեսք",
+    "zoomIn": "Մոտեցնել",
+    "zoomOut": "Հեռացնել",
+    "resetView": "Վերականգնել տեսքը"
   }
 }

@@ -169,6 +169,13 @@ body {
   .bk-pin i { width: 8px; height: 8px; }
 }
 
+/* narrow phones: the heading right below repeats the name, so the pill keeps only the mark and the controls */
+@media (max-width: 560px) {
+  .hb-brand { margin-right: 0; }
+  .hb-brand [data-t="brand"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bk-lang { margin-left: 2px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .bk-pin::after, .bk-case { animation: none; }
   .bk-step, .bk-pin { transition: none; }

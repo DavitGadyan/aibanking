@@ -11,20 +11,20 @@ What the data, the 3D scene and the page agree on. Later changes go in as dated 
     "zone": "fraud",               // a zone id from web/scene/layout.js
     "icon": "alert",               // a key in web/ui/icons.js
     "sop": 4,                      // point in the platform brief, or null for added products
-    "title":   { "en": "", "ru": "" },
-    "tagline": { "en": "", "ru": "" },
-    "scenario": { "en": [ { "stage": "event" | "detect" | "act" | "human", "text": "" } ], "ru": [ ... ] },
-    "control": { "en": "", "ru": "" }   // the human-control or limits line
+    "title":   { "en": "", "ru": "", "hy": "" },
+    "tagline": { "en": "", "ru": "", "hy": "" },
+    "scenario": { "en": [ { "stage": "event" | "detect" | "act" | "human", "text": "" } ], "ru": [ ... ], "hy": [ ... ] },
+    "control": { "en": "", "ru": "", "hy": "" }   // the human-control or limits line
   }],
-  "rollout": [ { "en": "", "ru": "" } ]  // five phases
+  "rollout": [ { "en": "", "ru": "", "hy": "" } ]  // five phases
 }
 ```
 
 Rules:
-- A scenario has exactly the four stages, in that order, in both languages.
+- A scenario has exactly the four stages, in that order, in every language (`en`, `ru`, `hy`).
 - Scenario values are illustrative. They are never product claims or measured results.
 - PRAGMA is described as a research prototype. A fraud risk signal is never described as proof or as the sole ground for blocking.
-- Interface strings live in `web/data/i18n.json`; `en` and `ru` carry the same keys.
+- Interface strings live in `web/data/i18n.json`; `en`, `ru` and `hy` carry the same keys. Russian is the default language.
 
 ## 2. Zones: `web/scene/layout.js`
 

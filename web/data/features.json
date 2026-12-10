@@ -4,8 +4,8 @@
   "features": [
     {
       "id": "copilot", "zone": "copilot", "icon": "user", "sop": 1,
-      "title": { "en": "Branch employee copilot", "ru": "AI-помощник сотрудника отделения" },
-      "tagline": { "en": "A one-minute client brief and suggested next steps", "ru": "Сводка о клиенте за минуту и следующие шаги" },
+      "title": { "en": "Branch employee copilot", "ru": "AI-помощник сотрудника отделения", "hy": "Մասնաճյուղի աշխատակցի AI օգնական" },
+      "tagline": { "en": "A one-minute client brief and suggested next steps", "ru": "Сводка о клиенте за минуту и следующие шаги", "hy": "Հաճախորդի ամփոփագիր մեկ րոպեում և հաջորդ քայլեր" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "A client sits down at the desk to reissue a card." },
@@ -18,14 +18,20 @@
           { "stage": "detect", "text": "За минуту помощник собирает сводку из разрешённых данных: продукты, недавние обращения, вероятные потребности." },
           { "stage": "act", "text": "Предлагает следующие шаги: завершить перевыпуск, напомнить об истекающем вкладе, предложить накопительный счёт." },
           { "stage": "human", "text": "Сотрудник проверяет рекомендации и сам решает, что предложить." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Հաճախորդը մոտենում է աշխատակցին՝ քարտը վերաթողարկելու համար։" },
+          { "stage": "detect", "text": "Մեկ րոպեում օգնականը թույլատրված տվյալներից կազմում է ամփոփագիր՝ պրոդուկտներ, վերջին դիմումներ, հավանական կարիքներ։" },
+          { "stage": "act", "text": "Առաջարկում է հաջորդ քայլերը՝ ավարտել վերաթողարկումը, հիշեցնել շուտով ավարտվող ավանդի մասին, առաջարկել խնայողական հաշիվ։" },
+          { "stage": "human", "text": "Աշխատակիցը ստուգում է առաջարկները և ինքն է որոշում, թե ինչ առաջարկել։" }
         ]
       },
-      "control": { "en": "Recommendations only. The employee stays in charge.", "ru": "Только рекомендации. Решение остаётся за сотрудником." }
+      "control": { "en": "Recommendations only. The employee stays in charge.", "ru": "Только рекомендации. Решение остаётся за сотрудником.", "hy": "Միայն առաջարկություններ։ Որոշումը մնում է աշխատակցինը։" }
     },
     {
       "id": "marketing", "zone": "marketing", "icon": "mail", "sop": 2,
-      "title": { "en": "Personal marketing and cross-sell", "ru": "Персональный маркетинг и cross-selling" },
-      "tagline": { "en": "Relevant offers built only on permitted data", "ru": "Релевантные предложения только на разрешённых данных" },
+      "title": { "en": "Personal marketing and cross-sell", "ru": "Персональный маркетинг и cross-selling", "hy": "Անհատական մարքեթինգ և cross-selling" },
+      "tagline": { "en": "Relevant offers built only on permitted data", "ru": "Релевантные предложения только на разрешённых данных", "hy": "Համապատասխան առաջարկներ՝ միայն թույլատրված տվյալների հիման վրա" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "The marketing team plans an email campaign for a new travel card." },
@@ -38,14 +44,20 @@
           { "stage": "detect", "text": "Модель подбирает клиентов, которым карта действительно подходит, используя только данные, на которые есть согласие." },
           { "stage": "act", "text": "Готовит персональные письма и исключает тех, у кого карта уже есть, кто отказался от рассылок или недавно получал письмо." },
           { "stage": "human", "text": "Маркетолог проверяет сегмент и тексты и утверждает отправку." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Մարքեթինգի թիմը պատրաստում է email արշավ նոր ճամփորդական քարտի համար։" },
+          { "stage": "detect", "text": "Մոդելն ընտրում է այն հաճախորդներին, որոնց քարտն իսկապես հարմար է՝ օգտագործելով միայն այն տվյալները, որոնց համար կա համաձայնություն։" },
+          { "stage": "act", "text": "Պատրաստում է անհատական նամակներ և բացառում նրանց, ովքեր արդեն ունեն քարտը, հրաժարվել են նամակներից կամ վերջերս նամակ են ստացել։" },
+          { "stage": "human", "text": "Մարքեթոլոգը ստուգում է սեգմենտը և տեքստերը, ապա հաստատում ուղարկումը։" }
         ]
       },
-      "control": { "en": "Respects consent, preferences and contact frequency.", "ru": "Учитывает согласия, предпочтения и частоту коммуникаций." }
+      "control": { "en": "Respects consent, preferences and contact frequency.", "ru": "Учитывает согласия, предпочтения и частоту коммуникаций.", "hy": "Հաշվի է առնում համաձայնությունները, նախընտրությունները և հաղորդակցության հաճախականությունը։" }
     },
     {
       "id": "mobile", "zone": "mobile", "icon": "phone", "sop": 3,
-      "title": { "en": "AI assistant in mobile banking", "ru": "AI-ассистент в мобильном банке" },
-      "tagline": { "en": "Explains spending, fees and product terms", "ru": "Объясняет расходы, комиссии и условия продуктов" },
+      "title": { "en": "AI assistant in mobile banking", "ru": "AI-ассистент в мобильном банке", "hy": "AI օգնական բջջային բանկինգում" },
+      "tagline": { "en": "Explains spending, fees and product terms", "ru": "Объясняет расходы, комиссии и условия продуктов", "hy": "Բացատրում է ծախսերը, միջնորդավճարները և պրոդուկտների պայմանները" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "A client asks in the app: \"Why was I charged a fee yesterday?\"" },
@@ -58,14 +70,20 @@
           { "stage": "detect", "text": "Ассистент находит операцию и простым языком объясняет комиссию и условия продукта." },
           { "stage": "act", "text": "Предлагает напоминание и показывает, как сделать такой перевод дешевле в следующий раз." },
           { "stage": "human", "text": "Любой перевод требует аутентификации и явного подтверждения клиента." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Հաճախորդը հավելվածում հարցնում է. «Ինչո՞ւ է երեկ միջնորդավճար գանձվել»։" },
+          { "stage": "detect", "text": "Օգնականը գտնում է գործարքը և պարզ լեզվով բացատրում միջնորդավճարն ու պրոդուկտի պայմանները։" },
+          { "stage": "act", "text": "Առաջարկում է հիշեցում և ցույց տալիս, թե ինչպես հաջորդ անգամ նույն փոխանցումն ավելի էժան կատարել։" },
+          { "stage": "human", "text": "Ցանկացած փոխանցում պահանջում է նույնականացում և հաճախորդի հստակ հաստատում։" }
         ]
       },
-      "control": { "en": "The assistant never moves money on its own.", "ru": "Ассистент не совершает операции самостоятельно." }
+      "control": { "en": "The assistant never moves money on its own.", "ru": "Ассистент не совершает операции самостоятельно.", "hy": "Օգնականն ինքնուրույն գործարքներ չի կատարում։" }
     },
     {
       "id": "fraud", "zone": "fraud", "icon": "alert", "sop": 4,
-      "title": { "en": "Fraud Alert: phone scam detection", "ru": "Fraud Alert: телефонное мошенничество" },
-      "tagline": { "en": "Catches social engineering while the call is still going", "ru": "Замечает социальную инженерию ещё во время звонка" },
+      "title": { "en": "Fraud Alert: phone scam detection", "ru": "Fraud Alert: телефонное мошенничество", "hy": "Fraud Alert՝ հեռախոսային խարդախության հայտնաբերում" },
+      "tagline": { "en": "Catches social engineering while the call is still going", "ru": "Замечает социальную инженерию ещё во время звонка", "hy": "Նկատում է սոցիալական ինժեներիան դեռ զանգի ընթացքում" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "A client gets a call from a \"bank security officer\" and starts a large transfer to a \"safe account\"." },
@@ -78,14 +96,20 @@
           { "stage": "detect", "text": "Номер совпадает с проверенной антифрод-базой и прежними жалобами. В разговоре есть признаки социальной инженерии: срочность, секретность, «безопасный счёт»." },
           { "stage": "act", "text": "Система формирует риск-сигнал и предупреждает сотрудника в реальном времени, пока деньги ещё не ушли." },
           { "stage": "human", "text": "Сотрудник связывается с клиентом и проверяет операцию до любой блокировки." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Հաճախորդին զանգում է «բանկի անվտանգության ծառայության աշխատակիցը», և հաճախորդը սկսում է խոշոր փոխանցում «անվտանգ հաշվին»։" },
+          { "stage": "detect", "text": "Համարը համընկնում է ստուգված հակախարդախության բազայի և նախկին բողոքների հետ։ Զրույցում կան սոցիալական ինժեներիայի նշաններ՝ շտապողականություն, գաղտնիություն, «անվտանգ հաշիվ»։" },
+          { "stage": "act", "text": "Համակարգը ձևավորում է ռիսկի ազդանշան և իրական ժամանակում զգուշացնում աշխատակցին, քանի դեռ գումարը չի փոխանցվել։" },
+          { "stage": "human", "text": "Աշխատակիցը կապվում է հաճախորդի հետ և ստուգում գործարքը նախքան որևէ արգելափակում։" }
         ]
       },
-      "control": { "en": "A risk signal is not proof of fraud and never the only ground for blocking.", "ru": "Риск-сигнал не является доказательством мошенничества или единственным основанием для блокировки." }
+      "control": { "en": "A risk signal is not proof of fraud and never the only ground for blocking.", "ru": "Риск-сигнал не является доказательством мошенничества или единственным основанием для блокировки.", "hy": "Ռիսկի ազդանշանը խարդախության ապացույց չէ և արգելափակման միակ հիմք չի կարող լինել։" }
     },
     {
       "id": "voice", "zone": "voice", "icon": "headset", "sop": 5,
-      "title": { "en": "AI voice assistant for the contact centre", "ru": "AI-голосовой помощник контакт-центра" },
-      "tagline": { "en": "Answers routine calls at peak hours", "ru": "Отвечает на типовые звонки в часы пик" },
+      "title": { "en": "AI voice assistant for the contact centre", "ru": "AI-голосовой помощник контакт-центра", "hy": "Կոնտակտ կենտրոնի AI ձայնային օգնական" },
+      "tagline": { "en": "Answers routine calls at peak hours", "ru": "Отвечает на типовые звонки в часы пик", "hy": "Պատասխանում է սովորական զանգերին պիկ ժամերին" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "Peak hour. A client calls to ask why a payment has not arrived." },
@@ -98,14 +122,20 @@
           { "stage": "detect", "text": "Помощник сразу отвечает на естественном языке и проводит банковскую идентификацию перед раскрытием данных." },
           { "stage": "act", "text": "Объясняет статус платежа и напоминает о сроке." },
           { "stage": "human", "text": "Сложный или спорный вопрос передаётся оператору вместе с контекстом разговора." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Պիկ ժամ։ Հաճախորդը զանգում է՝ պարզելու, թե ինչու վճարումը չի ստացվել։" },
+          { "stage": "detect", "text": "Օգնականն անմիջապես պատասխանում է բնական լեզվով և նախքան տվյալներ հայտնելը անցկացնում բանկի նույնականացումը։" },
+          { "stage": "act", "text": "Բացատրում է վճարման կարգավիճակը և հիշեցնում վճարման ժամկետի մասին։" },
+          { "stage": "human", "text": "Բարդ կամ վիճելի հարցը փոխանցվում է օպերատորին՝ զրույցի համատեքստի հետ միասին։" }
         ]
       },
-      "control": { "en": "Call recording, consent and audio storage follow the bank's rules.", "ru": "Запись звонков, согласие и хранение аудио соответствуют требованиям банка." }
+      "control": { "en": "Call recording, consent and audio storage follow the bank's rules.", "ru": "Запись звонков, согласие и хранение аудио соответствуют требованиям банка.", "hy": "Զանգերի ձայնագրումը, համաձայնությունը և աուդիոյի պահպանումը համապատասխանում են բանկի կանոններին։" }
     },
     {
       "id": "docs", "zone": "docs", "icon": "doc", "sop": 6,
-      "title": { "en": "Documents and regulatory changes", "ru": "Документы и нормативные изменения" },
-      "tagline": { "en": "Answers with sources, tracks what needs review", "ru": "Ответы со ссылками на источники и контроль изменений" },
+      "title": { "en": "Documents and regulatory changes", "ru": "Документы и нормативные изменения", "hy": "Փաստաթղթեր և կարգավորող փոփոխություններ" },
+      "tagline": { "en": "Answers with sources, tracks what needs review", "ru": "Ответы со ссылками на источники и контроль изменений", "hy": "Պատասխաններ՝ աղբյուրների հղումներով, և փոփոխությունների վերահսկում" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "An employee asks: \"What is the cash withdrawal limit under a power of attorney?\"" },
@@ -118,14 +148,20 @@
           { "stage": "detect", "text": "Система ищет по внутренним инструкциям, договорам, PDF и сканам." },
           { "stage": "act", "text": "Даёт ответ со ссылками на документы-источники. При изменении нормативного акта показывает документы и процедуры, требующие проверки." },
           { "stage": "human", "text": "Ответственное подразделение проверяет и обновляет процедуры." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Աշխատակիցը հարցնում է. «Ո՞րն է լիազորագրով կանխիկի տրամադրման սահմանաչափը»։" },
+          { "stage": "detect", "text": "Համակարգը որոնում է ներքին հրահանգներում, պայմանագրերում, PDF ֆայլերում և սկանավորված փաստաթղթերում։" },
+          { "stage": "act", "text": "Պատասխանում է՝ հղում անելով սկզբնաղբյուր փաստաթղթերին։ Նորմատիվ ակտի փոփոխության դեպքում ցույց է տալիս վերանայման ենթակա փաստաթղթերն ու ընթացակարգերը։" },
+          { "stage": "human", "text": "Պատասխանատու ստորաբաժանումը ստուգում և թարմացնում է ընթացակարգերը։" }
         ]
       },
-      "control": { "en": "Every answer cites its source.", "ru": "Каждый ответ содержит ссылку на источник." }
+      "control": { "en": "Every answer cites its source.", "ru": "Каждый ответ содержит ссылку на источник.", "hy": "Յուրաքանչյուր պատասխան պարունակում է աղբյուրի հղում։" }
     },
     {
       "id": "pragma", "zone": "pragma", "icon": "chart", "sop": 7,
-      "title": { "en": "PRAGMA: banking analytics model", "ru": "PRAGMA — модель банковской аналитики" },
-      "tagline": { "en": "Reads sequences of banking events", "ru": "Анализирует последовательности банковских событий" },
+      "title": { "en": "PRAGMA: banking analytics model", "ru": "PRAGMA — модель банковской аналитики", "hy": "PRAGMA՝ բանկային վերլուծության մոդել" },
+      "tagline": { "en": "Reads sequences of banking events", "ru": "Анализирует последовательности банковских событий", "hy": "Վերլուծում է բանկային իրադարձությունների հաջորդականությունները" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "A client's history is a sequence of events: payments, salary, logins, requests." },
@@ -138,14 +174,20 @@
           { "stage": "detect", "text": "PRAGMA анализирует эти последовательности напрямую, без вручную собранных признаков." },
           { "stage": "act", "text": "Демо-сценарии: кредитный риск, антифрод, Lifetime Value, регулярные платежи, маркетинговая вовлечённость, Next Best Product." },
           { "stage": "human", "text": "Качество на данных конкретного банка должны отдельно проверить ответственные подразделения." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Հաճախորդի պատմությունը իրադարձությունների հաջորդականություն է՝ վճարումներ, աշխատավարձ, մուտքեր, դիմումներ։" },
+          { "stage": "detect", "text": "PRAGMA-ն վերլուծում է այս հաջորդականություններն ուղղակիորեն՝ առանց ձեռքով կազմված հատկանիշների։" },
+          { "stage": "act", "text": "Դեմո սցենարներ՝ վարկային ռիսկ, հակախարդախություն, Lifetime Value, պարբերական վճարումներ, մարքեթինգային ներգրավվածություն, Next Best Product։" },
+          { "stage": "human", "text": "Կոնկրետ բանկի տվյալների վրա որակը պետք է առանձին ստուգեն բանկի պատասխանատու ստորաբաժանումները։" }
         ]
       },
-      "control": { "en": "A research prototype, not a deployed banking system.", "ru": "Исследовательский прототип, а не внедрённая банковская система." }
+      "control": { "en": "A research prototype, not a deployed banking system.", "ru": "Исследовательский прототип, а не внедрённая банковская система.", "hy": "Հետազոտական նախատիպ է, ոչ թե ներդրված բանկային համակարգ։" }
     },
     {
       "id": "gateway", "zone": "gateway", "icon": "gate", "sop": 8,
-      "title": { "en": "AI Gateway and Guardrails", "ru": "AI Gateway и Guardrails" },
-      "tagline": { "en": "Every AI request passes one controlled gate", "ru": "Каждый AI-запрос проходит через единый контроль" },
+      "title": { "en": "AI Gateway and Guardrails", "ru": "AI Gateway и Guardrails", "hy": "AI Gateway և Guardrails" },
+      "tagline": { "en": "Every AI request passes one controlled gate", "ru": "Каждый AI-запрос проходит через единый контроль", "hy": "Յուրաքանչյուր AI հարցում անցնում է միասնական վերահսկողությամբ" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "An employee pastes a client's card number into a prompt. An attached document hides an instruction for the model." },
@@ -158,14 +200,20 @@
           { "stage": "detect", "text": "Gateway проверяет каждый запрос: права доступа, персональные данные, правила DLP, признаки prompt injection." },
           { "stage": "act", "text": "Номер карты маскируется, скрытая инструкция блокируется, вызываются только разрешённые модели и API." },
           { "stage": "human", "text": "Каждый запрос попадает в аудит и мониторинг. Политики задаёт банк." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Աշխատակիցը հարցման մեջ տեղադրում է հաճախորդի քարտի համարը։ Կցված փաստաթղթում թաքնված է հրահանգ մոդելի համար։" },
+          { "stage": "detect", "text": "Gateway-ը ստուգում է յուրաքանչյուր հարցում՝ մուտքի իրավունքներ, անձնական տվյալներ, DLP կանոններ, prompt injection-ի նշաններ։" },
+          { "stage": "act", "text": "Քարտի համարը քողարկվում է, թաքնված հրահանգն արգելափակվում է, կանչվում են միայն թույլատրված մոդելներն ու API-ները։" },
+          { "stage": "human", "text": "Յուրաքանչյուր հարցում գրանցվում է աուդիտի և մոնիթորինգի համար։ Քաղաքականությունները սահմանում է բանկը։" }
         ]
       },
-      "control": { "en": "Runs on-premises or in an approved private cloud.", "ru": "Размещение on-premises или в одобренном private cloud." }
+      "control": { "en": "Runs on-premises or in an approved private cloud.", "ru": "Размещение on-premises или в одобренном private cloud.", "hy": "Տեղակայվում է on-premises կամ հաստատված private cloud-ում։" }
     },
     {
       "id": "aml", "zone": "aml", "icon": "network", "sop": null,
-      "title": { "en": "Anti-money-laundering AI", "ru": "AI-система противодействия отмыванию (AML)" },
-      "tagline": { "en": "Gathers data 24/7, analyses, recommends", "ru": "Собирает данные 24/7, анализирует, рекомендует" },
+      "title": { "en": "Anti-money-laundering AI", "ru": "AI-система противодействия отмыванию (AML)", "hy": "Փողերի լվացման դեմ պայքարի AI համակարգ (AML)" },
+      "tagline": { "en": "Gathers data 24/7, analyses, recommends", "ru": "Собирает данные 24/7, анализирует, рекомендует", "hy": "Հավաքում է տվյալներ 24/7, վերլուծում, առաջարկում" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "Within a week, cash deposits just under the reporting threshold land on several linked accounts." },
@@ -178,14 +226,20 @@
           { "stage": "detect", "text": "Система круглосуточно собирает данные и связывает счета, контрагентов и схемы, которые не видны отдельным правилам." },
           { "stage": "act", "text": "Формирует кейс со связями, хронологией и обоснованием и рекомендует следующий шаг." },
           { "stage": "human", "text": "Сотрудник комплаенса изучает кейс и решает, направлять сообщение или закрыть его." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Մեկ շաբաթվա ընթացքում մի քանի փոխկապակցված հաշիվների մուտքագրվում են կանխիկ գումարներ՝ վերահսկման շեմից մի փոքր ցածր չափերով։" },
+          { "stage": "detect", "text": "Համակարգը շուրջօրյա հավաքում է տվյալներ և կապում հաշիվները, գործընկերներին ու սխեմաները, որոնք առանձին կանոնները չեն նկատում։" },
+          { "stage": "act", "text": "Ձևավորում է գործ՝ կապերով, ժամանակագրությամբ և հիմնավորմամբ, և առաջարկում հաջորդ քայլը։" },
+          { "stage": "human", "text": "Համապատասխանության (compliance) մասնագետն ուսումնասիրում է գործը և որոշում՝ ուղարկել հաղորդում, թե փակել այն։" }
         ]
       },
-      "control": { "en": "AI recommends. Decisions and reporting stay with compliance.", "ru": "AI рекомендует. Решения и отчётность остаются за комплаенсом." }
+      "control": { "en": "AI recommends. Decisions and reporting stay with compliance.", "ru": "AI рекомендует. Решения и отчётность остаются за комплаенсом.", "hy": "AI-ն առաջարկում է։ Որոշումներն ու հաշվետվությունները մնում են համապատասխանության ծառայությանը։" }
     },
     {
       "id": "kyc", "zone": "kyc", "icon": "idcard", "sop": null,
-      "title": { "en": "KYC and background checks", "ru": "KYC и проверка клиентов" },
-      "tagline": { "en": "Risk analysis for new and existing clients", "ru": "Анализ рисков новых и действующих клиентов" },
+      "title": { "en": "KYC and background checks", "ru": "KYC и проверка клиентов", "hy": "KYC և հաճախորդների ստուգում" },
+      "tagline": { "en": "Risk analysis for new and existing clients", "ru": "Анализ рисков новых и действующих клиентов", "hy": "Նոր և գործող հաճախորդների ռիսկերի վերլուծություն" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "A new company applies to open an account." },
@@ -198,14 +252,20 @@
           { "stage": "detect", "text": "AI проверяет документы, владельцев, санкционные списки, списки ПДЛ и негативные публикации и оценивает риск." },
           { "stage": "act", "text": "Действующие клиенты проверяются повторно при изменениях: новый владелец, новая страна, необычная активность." },
           { "stage": "human", "text": "Сотрудник одобряет открытие счёта или запрашивает дополнительные документы." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Նոր ընկերությունը հայտ է ներկայացնում հաշիվ բացելու համար։" },
+          { "stage": "detect", "text": "AI-ն ստուգում է փաստաթղթերը, սեփականատերերին, պատժամիջոցների և PEP ցուցակները, բացասական հրապարակումները և գնահատում ռիսկը։" },
+          { "stage": "act", "text": "Գործող հաճախորդները կրկին ստուգվում են փոփոխությունների դեպքում՝ նոր սեփականատեր, նոր երկիր, անսովոր ակտիվություն։" },
+          { "stage": "human", "text": "Աշխատակիցը հաստատում է հաշվի բացումը կամ պահանջում լրացուցիչ փաստաթղթեր։" }
         ]
       },
-      "control": { "en": "The risk score supports the officer's decision; it does not replace it.", "ru": "Оценка риска помогает сотруднику принять решение, но не заменяет его." }
+      "control": { "en": "The risk score supports the officer's decision; it does not replace it.", "ru": "Оценка риска помогает сотруднику принять решение, но не заменяет его.", "hy": "Ռիսկի գնահատականն օգնում է աշխատակցին որոշում կայացնել, բայց չի փոխարինում նրան։" }
     },
     {
       "id": "cyber", "zone": "cyber", "icon": "shield", "sop": null,
-      "title": { "en": "AI cybersecurity", "ru": "AI-кибербезопасность" },
-      "tagline": { "en": "Spots unusual behaviour inside the bank's systems", "ru": "Замечает необычное поведение в системах банка" },
+      "title": { "en": "AI cybersecurity", "ru": "AI-кибербезопасность", "hy": "AI կիբեռանվտանգություն" },
+      "tagline": { "en": "Spots unusual behaviour inside the bank's systems", "ru": "Замечает необычное поведение в системах банка", "hy": "Նկատում է անսովոր վարքագիծը բանկի համակարգերում" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "At 03:12 an employee's login is used from a device the bank has never seen." },
@@ -218,14 +278,20 @@
           { "stage": "detect", "text": "Поведенческие модели замечают аномалию: необычное время, неизвестное устройство, всплеск запросов к данным клиентов." },
           { "stage": "act", "text": "Сессия изолируется, требуется повторная аутентификация, SOC получает полный контекст." },
           { "stage": "human", "text": "Аналитик SOC расследует инцидент и подтверждает меры реагирования." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Ժամը 03:12-ին աշխատակցի հաշիվն օգտագործվում է սարքից, որը բանկը նախկինում չի տեսել։" },
+          { "stage": "detect", "text": "Վարքագծային մոդելները նկատում են անոմալիան՝ անսովոր ժամ, անհայտ սարք, հաճախորդների տվյալներին ուղղված հարցումների կտրուկ աճ։" },
+          { "stage": "act", "text": "Սեսիան մեկուսացվում է, պահանջվում է կրկնակի նույնականացում, SOC-ը ստանում է ամբողջական համատեքստը։" },
+          { "stage": "human", "text": "SOC-ի վերլուծաբանը հետաքննում է միջադեպը և հաստատում արձագանքման միջոցները։" }
         ]
       },
-      "control": { "en": "Automated containment is limited to actions the bank has approved.", "ru": "Автоматические меры ограничены действиями, которые одобрил банк." }
+      "control": { "en": "Automated containment is limited to actions the bank has approved.", "ru": "Автоматические меры ограничены действиями, которые одобрил банк.", "hy": "Ավտոմատ միջոցները սահմանափակվում են բանկի հաստատած գործողություններով։" }
     },
     {
       "id": "security", "zone": "security", "icon": "camera", "sop": null,
-      "title": { "en": "Security monitoring", "ru": "Мониторинг безопасности" },
-      "tagline": { "en": "Video analytics for the branch and its ATMs", "ru": "Видеоаналитика для отделения и банкоматов" },
+      "title": { "en": "Security monitoring", "ru": "Мониторинг безопасности", "hy": "Անվտանգության մոնիթորինգ" },
+      "tagline": { "en": "Video analytics for the branch and its ATMs", "ru": "Видеоаналитика для отделения и банкоматов", "hy": "Տեսավերլուծություն մասնաճյուղի և բանկոմատների համար" },
       "scenario": {
         "en": [
           { "stage": "event", "text": "A bag is left by the entrance, and someone tampers with the ATM card slot." },
@@ -238,16 +304,22 @@
           { "stage": "detect", "text": "Видеоаналитика распознаёт оставленный предмет и подозрительные действия у банкомата." },
           { "stage": "act", "text": "Пост охраны получает оповещение с указанием камеры и момента." },
           { "stage": "human", "text": "Сотрудник охраны просматривает запись и реагирует." }
+        ],
+        "hy": [
+          { "stage": "event", "text": "Մուտքի մոտ պայուսակ է թողնված, իսկ բանկոմատի մոտ ինչ-որ մեկը ձեռք է տալիս քարտընդունիչին։" },
+          { "stage": "detect", "text": "Տեսավերլուծությունը ճանաչում է առանց հսկողության թողնված իրը և կասկածելի գործողությունները բանկոմատի մոտ։" },
+          { "stage": "act", "text": "Պահակակետը ստանում է ծանուցում՝ տեսախցիկի և պահի նշումով։" },
+          { "stage": "human", "text": "Անվտանգության աշխատակիցը դիտում է տեսագրությունը և արձագանքում։" }
         ]
       },
-      "control": { "en": "An alert prompts a human check, not an automatic action.", "ru": "Оповещение — повод для проверки человеком, а не автоматическое действие." }
+      "control": { "en": "An alert prompts a human check, not an automatic action.", "ru": "Оповещение — повод для проверки человеком, а не автоматическое действие.", "hy": "Ծանուցումը մարդու կողմից ստուգման առիթ է, ոչ թե ավտոմատ գործողություն։" }
     }
   ],
   "rollout": [
-    { "en": "Audit data and requirements", "ru": "Аудит данных и требований" },
-    { "en": "Deploy the AI Gateway", "ru": "Развернуть AI Gateway" },
-    { "en": "Pilot: document search, employee copilot, one contact-centre or anti-fraud scenario", "ru": "Пилот: поиск по документам, помощник сотрудника, один сценарий контакт-центра или антифрода" },
-    { "en": "Measure accuracy, security and effect", "ru": "Оценить точность, безопасность и эффект" },
-    { "en": "Scale to marketing and mobile banking", "ru": "Масштабировать на маркетинг и мобильный банк" }
+    { "en": "Audit data and requirements", "ru": "Аудит данных и требований", "hy": "Տվյալների և պահանջների աուդիտ" },
+    { "en": "Deploy the AI Gateway", "ru": "Развернуть AI Gateway", "hy": "AI Gateway-ի տեղակայում" },
+    { "en": "Pilot: document search, employee copilot, one contact-centre or anti-fraud scenario", "ru": "Пилот: поиск по документам, помощник сотрудника, один сценарий контакт-центра или антифрода", "hy": "Պիլոտ՝ փաստաթղթերի որոնում, աշխատակցի օգնական, կոնտակտ կենտրոնի կամ հակախարդախության մեկ սցենար" },
+    { "en": "Measure accuracy, security and effect", "ru": "Оценить точность, безопасность и эффект", "hy": "Ճշգրտության, անվտանգության և արդյունքի գնահատում" },
+    { "en": "Scale to marketing and mobile banking", "ru": "Масштабировать на маркетинг и мобильный банк", "hy": "Ընդլայնում դեպի մարքեթինգ և բջջային բանկինգ" }
   ]
 }
