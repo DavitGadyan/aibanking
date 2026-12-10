@@ -5,12 +5,12 @@ import { createUI } from './ui/app.js';
 const params = new URLSearchParams(location.search);
 const reducedMotion = params.has('motion') ? params.get('motion') === 'reduce' : window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
-const load = (name) => fetch(new URL(`./data/${name}`, import.meta.url)).then((r) => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json(); });
+const load = (name) => fetch(new URL(`./data/${name}?v=2`, import.meta.url)).then((r) => { if (!r.ok) throw new Error(`${name}: ${r.status}`); return r.json(); });
 
 const [data, strings] = await Promise.all([load('features.json'), load('i18n.json')]);
 // Russian is the default; ?lang= or an earlier choice in the switcher overrides it.
 const DEFAULT_LANG = 'ru';
-const wanted = params.get('lang') || store.get('bank.lang') || DEFAULT_LANG;
+const wanted = params.get('lang') || store.get('bank.lang.v2') || DEFAULT_LANG;
 const lang = strings[wanted] ? wanted : DEFAULT_LANG;
 
 let stage = null, bank = null, fx = null;
@@ -24,7 +24,7 @@ const ui = createUI({
   onClose: () => { pinnedId = null; hoverId = null; resolve(); stage?.goHome(); },
   onView: (what) => { if (!stage) return; if (what === 'in') stage.zoomBy(0.72); else if (what === 'out') stage.zoomBy(1.38); else stage.goHome(); },
   onHold: (on) => { holding = on; if (on) clearTimeout(clearTimer); else setHover(null); },
-  onLang: (next) => { store.set('bank.lang', next); requestAnimationFrame(relayout); },
+  onLang: (next) => { store.set('bank.lang.v2', next); requestAnimationFrame(relayout); },
 });
 
 function onStage(idx, done) { ui.setStage(idx, done); }
