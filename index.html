@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Bank Platform: one platform, every desk</title>
+<meta name="description" content="An interactive 3D bank showing twelve AI products on one secure platform: fraud alerts, AML, KYC, AI Gateway and guardrails, cybersecurity and more.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2b766' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18'/%3E%3C/svg%3E">
+<link rel="preload" href="web/styles/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web/styles/site.css">
+<link rel="stylesheet" href="web/styles/glass-ui.css">
+<link rel="stylesheet" href="web/styles/bank.css">
+<link rel="modulepreload" href="web/vendor/three/three.module.js">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./web/vendor/three/three.module.js",
+    "three/addons/": "./web/vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body class="hero-only">
+<div class="page-loader" id="page-loader" role="status" aria-label="Loading">
+  <span class="page-loader__bar" aria-hidden="true"><span></span></span>
+</div>
+
+<main id="main">
+  <section class="story" id="story">
+    <div class="story__stage" id="stage">
+      <div class="story__canvas" id="scene" role="img" data-t-aria="sceneLabel" aria-label="3D model of a bank branch"></div>
+      <div class="story__scrim bk-scrim" aria-hidden="true"></div>
+    </div>
+
+    <svg class="bk-leaders" id="leaders" aria-hidden="true"></svg>
+    <div class="bk-pins" id="pins" aria-hidden="true"></div>
+
+    <div class="hb" id="hb">
+      <nav class="hb-nav gx pill" aria-label="AI Bank Platform">
+        <span class="hb-brand"><span class="bk-mark" id="brand-mark"></span><span data-t="brand">AI Bank Platform</span></span>
+        <span class="bk-lang" role="group" data-t-aria="langLabel" aria-label="Language">
+          <button class="hb-link gu-hover" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="hb-link gu-hover" type="button" data-lang="ru" aria-pressed="false">RU</button>
+        </span>
+        <span class="bk-div" aria-hidden="true"></span>
+        <span class="bk-view" role="group" data-t-aria="viewLabel" aria-label="View">
+          <button class="hb-link gu-hover" type="button" data-view="out" data-t-aria="zoomOut" aria-label="Zoom out"></button>
+          <button class="hb-link gu-hover" type="button" data-view="in" data-t-aria="zoomIn" aria-label="Zoom in"></button>
+          <button class="hb-link gu-hover" type="button" data-view="home" data-t-aria="resetView" aria-label="Reset view"></button>
+        </span>
+      </nav>
+
+      <div class="hb-copy" id="copy">
+        <h1 class="hb-title"><span data-t="title1">The AI-powered bank,</span> <em data-t="title2">one platform for every desk.</em></h1>
+        <p class="hb-lede" data-t="lede">Twelve AI products on one secure platform. Hover a part of the bank to see what happens there and how the system responds.</p>
+      </div>
+
+      <div class="bk-mid">
+        <div class="bk-rail" id="rail">
+          <nav class="bk-col bk-col--l" id="col-l" data-t-aria="products" aria-label="Products"></nav>
+          <nav class="bk-col bk-col--r" id="col-r" data-t-aria="products" aria-label="Products"></nav>
+        </div>
+      </div>
+
+      <section class="bk-panel gx" id="panel" aria-live="polite">
+        <div class="bk-idle" id="idle">
+          <p class="bk-hint" data-t="hint">Hover a zone to see a worked example. Click to keep it open.</p>
+          <div class="bk-roll">
+            <span class="bk-roll__t" data-t="rolloutTitle">Phased rollout</span>
+            <ol id="rollout"></ol>
+          </div>
+        </div>
+        <div class="bk-case" id="case" hidden>
+          <header class="bk-case__head">
+            <span class="bk-tile bk-tile--on" id="case-tile"></span>
+            <div class="bk-case__tt"><h2 id="case-title"></h2><p id="case-tagline"></p></div>
+            <span class="bk-tag" data-t="illustrative">Illustrative example</span>
+            <button class="bk-btn" id="case-replay" type="button"><span data-t="replay">Replay</span></button>
+            <button class="bk-btn" id="case-close" type="button" hidden><span data-t="close">Close</span></button>
+          </header>
+          <ol class="bk-steps" id="steps"></ol>
+          <p class="bk-control"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5l-8-3zM9 12l2 2 4-4"/></svg><span id="case-control"></span></p>
+        </div>
+      </section>
+      <p class="bk-nowebgl" data-t="noWebgl">This page needs WebGL to draw the 3D bank. The product list below still works.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  // never leave the page behind its loader
+  var lift = function () { document.body.classList.add('is-loaded'); };
+  setTimeout(lift, 15000);
+  window.addEventListener('error', lift);
+  window.addEventListener('unhandledrejection', lift);
+</script>
+<script type="module" src="web/main.js" onerror="lift()"></script>
+</body>
+</html>

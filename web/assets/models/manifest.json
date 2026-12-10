@@ -1,0 +1,13 @@
+{
+  "note": "Realistic props generated with Higgsfield (GPT Image source picture, then SAM 3 3D Objects). See CREDITS.md. Remove an entry and the page falls back to the code-built version.",
+  "models": {
+    "rack": { "file": "rack.glb", "size": [0.7, 2.05, 0.92] },
+    "atm": { "file": "atm.glb", "height": 1.95 },
+    "desk": { "file": "desk.glb", "size": [1.7, 0.755, 0.8] },
+    "seated": { "file": "seated.glb", "height": 1.3, "roughness": 0.8 },
+    "woman": { "file": "woman.glb", "height": 1.66, "roughness": 0.8 },
+    "man": { "file": "man.glb", "height": 1.8, "roughness": 0.8 },
+    "sofa": { "file": "sofa.glb", "width": 1.9, "roughness": 0.9 },
+    "tree": { "file": "tree.glb", "height": 4.3, "roughness": 0.9 }
+  }
+}

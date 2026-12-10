@@ -1,0 +1,11 @@
+{
+  "name": "aibanking",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One-page 3D explorer of an AI-powered bank: twelve AI products, each a hoverable zone with a worked example.",
+  "scripts": {
+    "dev": "python3 scripts/serve.py 8741",
+    "test": "node --test tests/features.test.mjs"
+  }
+}

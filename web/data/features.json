@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "note": "Worked examples are illustrative demo scenarios, not product claims or measured results.",
+  "features": [
+    {
+      "id": "copilot", "zone": "copilot", "icon": "user", "sop": 1,
+      "title": { "en": "Branch employee copilot", "ru": "AI-помощник сотрудника отделения" },
+      "tagline": { "en": "A one-minute client brief and suggested next steps", "ru": "Сводка о клиенте за минуту и следующие шаги" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "A client sits down at the desk to reissue a card." },
+          { "stage": "detect", "text": "Within a minute the copilot builds a brief from permitted data: products, recent requests, likely needs." },
+          { "stage": "act", "text": "It suggests next steps: finish the reissue, mention the deposit that expires soon, offer a savings account." },
+          { "stage": "human", "text": "The employee checks the suggestions and decides what to offer." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "Клиент подходит к сотруднику, чтобы перевыпустить карту." },
+          { "stage": "detect", "text": "За минуту помощник собирает сводку из разрешённых данных: продукты, недавние обращения, вероятные потребности." },
+          { "stage": "act", "text": "Предлагает следующие шаги: завершить перевыпуск, напомнить об истекающем вкладе, предложить накопительный счёт." },
+          { "stage": "human", "text": "Сотрудник проверяет рекомендации и сам решает, что предложить." }
+        ]
+      },
+      "control": { "en": "Recommendations only. The employee stays in charge.", "ru": "Только рекомендации. Решение остаётся за сотрудником." }
+    },
+    {
+      "id": "marketing", "zone": "marketing", "icon": "mail", "sop": 2,
+      "title": { "en": "Personal marketing and cross-sell", "ru": "Персональный маркетинг и cross-selling" },
+      "tagline": { "en": "Relevant offers built only on permitted data", "ru": "Релевантные предложения только на разрешённых данных" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "The marketing team plans an email campaign for a new travel card." },
+          { "stage": "detect", "text": "The model picks clients for whom the card is relevant, using only data they agreed to share." },
+          { "stage": "act", "text": "It drafts personal emails and leaves out clients who already hold the card, opted out, or were contacted recently." },
+          { "stage": "human", "text": "A marketer reviews the segment and the texts, then approves the send." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "Маркетинг готовит email-кампанию для новой тревел-карты." },
+          { "stage": "detect", "text": "Модель подбирает клиентов, которым карта действительно подходит, используя только данные, на которые есть согласие." },
+          { "stage": "act", "text": "Готовит персональные письма и исключает тех, у кого карта уже есть, кто отказался от рассылок или недавно получал письмо." },
+          { "stage": "human", "text": "Маркетолог проверяет сегмент и тексты и утверждает отправку." }
+        ]
+      },
+      "control": { "en": "Respects consent, preferences and contact frequency.", "ru": "Учитывает согласия, предпочтения и частоту коммуникаций." }
+    },
+    {
+      "id": "mobile", "zone": "mobile", "icon": "phone", "sop": 3,
+      "title": { "en": "AI assistant in mobile banking", "ru": "AI-ассистент в мобильном банке" },
+      "tagline": { "en": "Explains spending, fees and product terms", "ru": "Объясняет расходы, комиссии и условия продуктов" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "A client asks in the app: \"Why was I charged a fee yesterday?\"" },
+          { "stage": "detect", "text": "The assistant finds the operation and explains the fee and the product terms in plain language." },
+          { "stage": "act", "text": "It offers a reminder and shows a cheaper way to make the same transfer next time." },
+          { "stage": "human", "text": "Any transfer needs authentication and the client's explicit confirmation." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "Клиент спрашивает в приложении: «Почему вчера списали комиссию?»" },
+          { "stage": "detect", "text": "Ассистент находит операцию и простым языком объясняет комиссию и условия продукта." },
+          { "stage": "act", "text": "Предлагает напоминание и показывает, как сделать такой перевод дешевле в следующий раз." },
+          { "stage": "human", "text": "Любой перевод требует аутентификации и явного подтверждения клиента." }
+        ]
+      },
+      "control": { "en": "The assistant never moves money on its own.", "ru": "Ассистент не совершает операции самостоятельно." }
+    },
+    {
+      "id": "fraud", "zone": "fraud", "icon": "alert", "sop": 4,
+      "title": { "en": "Fraud Alert: phone scam detection", "ru": "Fraud Alert: телефонное мошенничество" },
+      "tagline": { "en": "Catches social engineering while the call is still going", "ru": "Замечает социальную инженерию ещё во время звонка" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "A client gets a call from a \"bank security officer\" and starts a large transfer to a \"safe account\"." },
+          { "stage": "detect", "text": "The number matches a verified anti-fraud base and earlier complaints. The call shows signs of social engineering: urgency, secrecy, a \"safe account\"." },
+          { "stage": "act", "text": "The system raises a risk signal and warns the employee in real time, before the money leaves." },
+          { "stage": "human", "text": "The employee contacts the client and verifies the operation before anything is blocked." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "Клиенту звонит «сотрудник службы безопасности банка», и клиент начинает крупный перевод на «безопасный счёт»." },
+          { "stage": "detect", "text": "Номер совпадает с проверенной антифрод-базой и прежними жалобами. В разговоре есть признаки социальной инженерии: срочность, секретность, «безопасный счёт»." },
+          { "stage": "act", "text": "Система формирует риск-сигнал и предупреждает сотрудника в реальном времени, пока деньги ещё не ушли." },
+          { "stage": "human", "text": "Сотрудник связывается с клиентом и проверяет операцию до любой блокировки." }
+        ]
+      },
+      "control": { "en": "A risk signal is not proof of fraud and never the only ground for blocking.", "ru": "Риск-сигнал не является доказательством мошенничества или единственным основанием для блокировки." }
+    },
+    {
+      "id": "voice", "zone": "voice", "icon": "headset", "sop": 5,
+      "title": { "en": "AI voice assistant for the contact centre", "ru": "AI-голосовой помощник контакт-центра" },
+      "tagline": { "en": "Answers routine calls at peak hours", "ru": "Отвечает на типовые звонки в часы пик" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "Peak hour. A client calls to ask why a payment has not arrived." },
+          { "stage": "detect", "text": "The assistant answers at once in natural language and runs the bank's identification before disclosing any data." },
+          { "stage": "act", "text": "It explains the payment status and reminds the client of the due date." },
+          { "stage": "human", "text": "A complex or disputed case goes to a human operator with the context attached." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "Час пик. Клиент звонит узнать, почему не пришёл платёж." },
+          { "stage": "detect", "text": "Помощник сразу отвечает на естественном языке и проводит банковскую идентификацию перед раскрытием данных." },
+          { "stage": "act", "text": "Объясняет статус платежа и напоминает о сроке." },
+          { "stage": "human", "text": "Сложный или спорный вопрос передаётся оператору вместе с контекстом разговора." }
+        ]
+      },
+      "control": { "en": "Call recording, consent and audio storage follow the bank's rules.", "ru": "Запись звонков, согласие и хранение аудио соответствуют требованиям банка." }
+    },
+    {
+      "id": "docs", "zone": "docs", "icon": "doc", "sop": 6,
+      "title": { "en": "Documents and regulatory changes", "ru": "Документы и нормативные изменения" },
+      "tagline": { "en": "Answers with sources, tracks what needs review", "ru": "Ответы со ссылками на источники и контроль изменений" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "An employee asks: \"What is the cash withdrawal limit under a power of attorney?\"" },
+          { "stage": "detect", "text": "The system searches internal instructions, contracts, PDFs and scans." },
+          { "stage": "act", "text": "It answers with links to the source documents. When a regulation changes, it lists the documents and procedures to review." },
+          { "stage": "human", "text": "The responsible department reviews and updates the procedures." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "Сотрудник спрашивает: «Какой лимит выдачи наличных по доверенности?»" },
+          { "stage": "detect", "text": "Система ищет по внутренним инструкциям, договорам, PDF и сканам." },
+          { "stage": "act", "text": "Даёт ответ со ссылками на документы-источники. При изменении нормативного акта показывает документы и процедуры, требующие проверки." },
+          { "stage": "human", "text": "Ответственное подразделение проверяет и обновляет процедуры." }
+        ]
+      },
+      "control": { "en": "Every answer cites its source.", "ru": "Каждый ответ содержит ссылку на источник." }
+    },
+    {
+      "id": "pragma", "zone": "pragma", "icon": "chart", "sop": 7,
+      "title": { "en": "PRAGMA: banking analytics model", "ru": "PRAGMA — модель банковской аналитики" },
+      "tagline": { "en": "Reads sequences of banking events", "ru": "Анализирует последовательности банковских событий" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "A client's history is a sequence of events: payments, salary, logins, requests." },
+          { "stage": "detect", "text": "PRAGMA reads these sequences directly instead of relying on hand-made features." },
+          { "stage": "act", "text": "Demo scenarios: credit risk, anti-fraud, lifetime value, recurring payments, marketing engagement, next best product." },
+          { "stage": "human", "text": "Quality on a specific bank's data has to be validated by the bank's own teams before any use." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "История клиента — это последовательность событий: платежи, зарплата, входы, обращения." },
+          { "stage": "detect", "text": "PRAGMA анализирует эти последовательности напрямую, без вручную собранных признаков." },
+          { "stage": "act", "text": "Демо-сценарии: кредитный риск, антифрод, Lifetime Value, регулярные платежи, маркетинговая вовлечённость, Next Best Product." },
+          { "stage": "human", "text": "Качество на данных конкретного банка должны отдельно проверить ответственные подразделения." }
+        ]
+      },
+      "control": { "en": "A research prototype, not a deployed banking system.", "ru": "Исследовательский прототип, а не внедрённая банковская система." }
+    },
+    {
+      "id": "gateway", "zone": "gateway", "icon": "gate", "sop": 8,
+      "title": { "en": "AI Gateway and Guardrails", "ru": "AI Gateway и Guardrails" },
+      "tagline": { "en": "Every AI request passes one controlled gate", "ru": "Каждый AI-запрос проходит через единый контроль" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "An employee pastes a client's card number into a prompt. An attached document hides an instruction for the model." },
+          { "stage": "detect", "text": "The gateway checks every request: access rights, personal data, DLP rules, prompt-injection patterns." },
+          { "stage": "act", "text": "The card number is masked, the hidden instruction is blocked, and only approved models and APIs are called." },
+          { "stage": "human", "text": "Every request is logged for audit and monitoring. The bank sets the policies." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "Сотрудник вставляет в запрос номер карты клиента. Во вложенном документе спрятана инструкция для модели." },
+          { "stage": "detect", "text": "Gateway проверяет каждый запрос: права доступа, персональные данные, правила DLP, признаки prompt injection." },
+          { "stage": "act", "text": "Номер карты маскируется, скрытая инструкция блокируется, вызываются только разрешённые модели и API." },
+          { "stage": "human", "text": "Каждый запрос попадает в аудит и мониторинг. Политики задаёт банк." }
+        ]
+      },
+      "control": { "en": "Runs on-premises or in an approved private cloud.", "ru": "Размещение on-premises или в одобренном private cloud." }
+    },
+    {
+      "id": "aml", "zone": "aml", "icon": "network", "sop": null,
+      "title": { "en": "Anti-money-laundering AI", "ru": "AI-система противодействия отмыванию (AML)" },
+      "tagline": { "en": "Gathers data 24/7, analyses, recommends", "ru": "Собирает данные 24/7, анализирует, рекомендует" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "Within a week, cash deposits just under the reporting threshold land on several linked accounts." },
+          { "stage": "detect", "text": "The system gathers data around the clock and connects accounts, counterparties and patterns that single rules miss." },
+          { "stage": "act", "text": "It assembles a case with the links, the timeline and the reasons, and recommends the next step." },
+          { "stage": "human", "text": "A compliance officer reviews the case and decides whether to report or close it." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "За неделю на несколько связанных счетов поступают наличные суммами чуть ниже порога контроля." },
+          { "stage": "detect", "text": "Система круглосуточно собирает данные и связывает счета, контрагентов и схемы, которые не видны отдельным правилам." },
+          { "stage": "act", "text": "Формирует кейс со связями, хронологией и обоснованием и рекомендует следующий шаг." },
+          { "stage": "human", "text": "Сотрудник комплаенса изучает кейс и решает, направлять сообщение или закрыть его." }
+        ]
+      },
+      "control": { "en": "AI recommends. Decisions and reporting stay with compliance.", "ru": "AI рекомендует. Решения и отчётность остаются за комплаенсом." }
+    },
+    {
+      "id": "kyc", "zone": "kyc", "icon": "idcard", "sop": null,
+      "title": { "en": "KYC and background checks", "ru": "KYC и проверка клиентов" },
+      "tagline": { "en": "Risk analysis for new and existing clients", "ru": "Анализ рисков новых и действующих клиентов" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "A new company applies to open an account." },
+          { "stage": "detect", "text": "AI checks the documents, the owners, sanctions and PEP lists and negative news, then scores the risk." },
+          { "stage": "act", "text": "Existing clients are re-checked when something changes: a new owner, a new country, unusual activity." },
+          { "stage": "human", "text": "An officer approves the onboarding or asks for more documents." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "Новая компания подаёт заявку на открытие счёта." },
+          { "stage": "detect", "text": "AI проверяет документы, владельцев, санкционные списки, списки ПДЛ и негативные публикации и оценивает риск." },
+          { "stage": "act", "text": "Действующие клиенты проверяются повторно при изменениях: новый владелец, новая страна, необычная активность." },
+          { "stage": "human", "text": "Сотрудник одобряет открытие счёта или запрашивает дополнительные документы." }
+        ]
+      },
+      "control": { "en": "The risk score supports the officer's decision; it does not replace it.", "ru": "Оценка риска помогает сотруднику принять решение, но не заменяет его." }
+    },
+    {
+      "id": "cyber", "zone": "cyber", "icon": "shield", "sop": null,
+      "title": { "en": "AI cybersecurity", "ru": "AI-кибербезопасность" },
+      "tagline": { "en": "Spots unusual behaviour inside the bank's systems", "ru": "Замечает необычное поведение в системах банка" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "At 03:12 an employee's login is used from a device the bank has never seen." },
+          { "stage": "detect", "text": "Behaviour models spot the anomaly: unusual time, unknown device, a burst of requests to client records." },
+          { "stage": "act", "text": "The session is isolated, re-authentication is required, and the SOC receives the full context." },
+          { "stage": "human", "text": "A SOC analyst investigates and confirms the response." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "В 03:12 учётная запись сотрудника используется с устройства, которое банк раньше не видел." },
+          { "stage": "detect", "text": "Поведенческие модели замечают аномалию: необычное время, неизвестное устройство, всплеск запросов к данным клиентов." },
+          { "stage": "act", "text": "Сессия изолируется, требуется повторная аутентификация, SOC получает полный контекст." },
+          { "stage": "human", "text": "Аналитик SOC расследует инцидент и подтверждает меры реагирования." }
+        ]
+      },
+      "control": { "en": "Automated containment is limited to actions the bank has approved.", "ru": "Автоматические меры ограничены действиями, которые одобрил банк." }
+    },
+    {
+      "id": "security", "zone": "security", "icon": "camera", "sop": null,
+      "title": { "en": "Security monitoring", "ru": "Мониторинг безопасности" },
+      "tagline": { "en": "Video analytics for the branch and its ATMs", "ru": "Видеоаналитика для отделения и банкоматов" },
+      "scenario": {
+        "en": [
+          { "stage": "event", "text": "A bag is left by the entrance, and someone tampers with the ATM card slot." },
+          { "stage": "detect", "text": "Video analytics recognises an unattended object and suspicious activity at the ATM." },
+          { "stage": "act", "text": "The guard post gets an alert with the camera and the moment marked." },
+          { "stage": "human", "text": "The security officer checks the footage and responds." }
+        ],
+        "ru": [
+          { "stage": "event", "text": "У входа оставлена сумка, а у банкомата кто-то возится с картоприёмником." },
+          { "stage": "detect", "text": "Видеоаналитика распознаёт оставленный предмет и подозрительные действия у банкомата." },
+          { "stage": "act", "text": "Пост охраны получает оповещение с указанием камеры и момента." },
+          { "stage": "human", "text": "Сотрудник охраны просматривает запись и реагирует." }
+        ]
+      },
+      "control": { "en": "An alert prompts a human check, not an automatic action.", "ru": "Оповещение — повод для проверки человеком, а не автоматическое действие." }
+    }
+  ],
+  "rollout": [
+    { "en": "Audit data and requirements", "ru": "Аудит данных и требований" },
+    { "en": "Deploy the AI Gateway", "ru": "Развернуть AI Gateway" },
+    { "en": "Pilot: document search, employee copilot, one contact-centre or anti-fraud scenario", "ru": "Пилот: поиск по документам, помощник сотрудника, один сценарий контакт-центра или антифрода" },
+    { "en": "Measure accuracy, security and effect", "ru": "Оценить точность, безопасность и эффект" },
+    { "en": "Scale to marketing and mobile banking", "ru": "Масштабировать на маркетинг и мобильный банк" }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "en": {
+    "docTitle": "AI Bank Platform: one platform, every desk",
+    "brand": "AI Bank Platform",
+    "title1": "The AI-powered bank,",
+    "title2": "one platform for every desk.",
+    "lede": "Twelve AI products on one secure platform. Hover a part of the bank to see what happens there and how the system responds.",
+    "sceneLabel": "3D model of a bank branch with twelve AI products",
+    "hint": "Hover a zone to see a worked example. Click to keep it open. Drag to turn, scroll to zoom.",
+    "rolloutTitle": "Phased rollout",
+    "illustrative": "Illustrative example",
+    "replay": "Replay",
+    "close": "Close",
+    "products": "Products",
+    "langLabel": "Language",
+    "stage": {
+      "event": "What happens",
+      "detect": "AI detects",
+      "act": "System acts",
+      "human": "Human decides"
+    },
+    "noWebgl": "This page needs WebGL to draw the 3D bank. The product list below still works.",
+    "viewLabel": "View",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view"
+  },
+  "ru": {
+    "docTitle": "Единая AI-платформа для банка",
+    "brand": "AI-платформа банка",
+    "title1": "Банк на основе AI:",
+    "title2": "одна платформа для всех задач.",
+    "lede": "Двенадцать AI-продуктов на единой защищённой платформе. Наведите курсор на часть банка, чтобы увидеть, что там происходит и как реагирует система.",
+    "sceneLabel": "3D-модель отделения банка с двенадцатью AI-продуктами",
+    "hint": "Наведите на зону, чтобы увидеть пример. Нажмите, чтобы закрепить. Перетаскивайте для поворота, прокручивайте для масштаба.",
+    "rolloutTitle": "Поэтапное внедрение",
+    "illustrative": "Иллюстративный пример",
+    "replay": "Повторить",
+    "close": "Закрыть",
+    "products": "Продукты",
+    "langLabel": "Язык",
+    "stage": {
+      "event": "Что происходит",
+      "detect": "AI замечает",
+      "act": "Система действует",
+      "human": "Решает человек"
+    },
+    "noWebgl": "Для 3D-модели банка нужен WebGL. Список продуктов ниже работает и без него.",
+    "viewLabel": "Вид",
+    "zoomIn": "Приблизить",
+    "zoomOut": "Отдалить",
+    "resetView": "Сбросить вид"
+  }
+}

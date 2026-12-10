@@ -1,0 +1,4 @@
+.playwright-mcp/
+.dream-loop/
+node_modules/
+.DS_Store

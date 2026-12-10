@@ -1,0 +1,22 @@
+Andon: the prompts, as I typed them
+From the video: https://youtu.be/aSYzO2FGMpU
+
+The note that changed the project: "less complicated but more visual, so I can edit directly into the 3D scene … with inline editing, I don't even think we need the sidebars. … It needs to be super visual."
+A score: "make everything 8 out of 10 in terms of quality and realism."
+"improve backyard, front yard until 8 out of 10. Every part of them."
+"Improve the robot massively; it needs to follow collision and doors."
+"The light presets are not changing enough. Per room or all house"
+"don't change on hover, change on click"
+With a screen recording: "the shadows keep moving and trailing. look at the robot!"
+Three I use in every project:
+"Can you give me screenshots of your progress?"
+"Can you give me the before and after shots, so that I can review how things have changed?"
+"Can you put all the prompts and each separate 3D model that I used in a new canvas in Fil?"
+
+In Base Code, my request: "Add a dinner scene. Warm light over the dining table, the rest of the living room low, the kitchen light at half. Put it in the bar with the other scenes."
+The fix: "The table light is too bright. Make it softer."
+My review note on the pull request: "Use the same warm white as the evening scene."
+
+Step 1, for the pictures: "Treat the references as the source for the house and the art direction."
+
+Meng To · https://designcode.io

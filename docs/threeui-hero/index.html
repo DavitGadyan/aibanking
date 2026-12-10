@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andon: your whole home, alive on your Mac</title>
+<meta name="description" content="Andon is a Mac app that draws your home as a live 3D model: lights, sun, scenes, the car in the garage, the robot and the speaker, all in one place.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0a09">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/logo-128.png">
+<link rel="apple-touch-icon" href="assets/logo-180.png">
+<link rel="preload" href="assets/logo-128.png" as="image">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="engine/ui/glass-ui.css">
+<link rel="modulepreload" href="engine/andon-engine.js">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./engine/vendor/three/three.module.js",
+    "three/addons/": "./engine/vendor/three/addons/"
+  }
+}
+</script>
+</head>
+<body class="hero-only">
+<div class="page-loader" id="page-loader" role="status" aria-label="Loading Andon">
+  <img class="page-loader__logo" src="assets/logo-128.png" width="56" height="56" alt="">
+  <span class="page-loader__bar" aria-hidden="true"><span></span></span>
+</div>
+
+<main id="main">
+  <section class="story" id="story" aria-label="Andon for Mac">
+    <div class="story__stage" id="hero-stage">
+      <div class="story__canvas" id="hero-canvas" role="img" aria-label="Live 3D model of the demo home"></div>
+      <div class="story__scrim hb-scrim" id="hero-scrim" aria-hidden="true"></div>
+      <canvas class="hb-glass" id="hero-glass" aria-hidden="true"></canvas>
+    </div>
+
+    <button class="hero-back gx pill" id="hero-back" type="button" hidden>
+      <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      Close
+    </button>
+
+    <div class="hb" id="hb">
+      <nav class="hb-nav gx pill" id="hb-nav" aria-label="Andon">
+        <span class="hb-brand"><img src="assets/logo-128.png" width="26" height="26" alt="">Andon</span>
+        <button class="hb-link gu-hover" type="button" data-go="home">Home</button>
+        <button class="hb-link gu-hover" type="button" data-go="scenes">Scenes</button>
+        <button class="hb-link gu-hover" type="button" data-go="devices">Devices</button>
+        <button class="hb-link gu-hover" type="button" data-go="download">Download</button>
+      </nav>
+
+      <div class="hb-copy" id="top">
+        <h1 class="hb-title"><span>Your whole home,</span> <em>alive on your Mac.</em></h1>
+        <p class="hb-lede">Andon draws your home as a live model. Every light, the sun through the windows, the car in the garage, the robot and the speaker, where they really are and as they really are.</p>
+        <div class="hb-cta">
+          <button class="hb-dl gx pill" id="hb-dl" type="button" aria-disabled="true" aria-describedby="dl-note">
+            <span class="hb-dl__label">Download for Mac</span>
+            <span class="hb-dl__knob gx pill" id="hb-knob" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13.5M6.5 13 12 18.5 17.5 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </button>
+          <p class="hb-cap" id="hb-cap" aria-live="polite">macOS 14 or later · in development</p>
+          <p class="sr-only" id="dl-note">Andon isn't available to download yet.</p>
+        </div>
+      </div>
+
+      <div class="hb-bar">
+      <div class="hb-dock gu-dock gx" id="hb-dock" role="toolbar" aria-label="Scenes and time of day">
+        <div class="gu-row r1"><div class="gu-presets" id="hb-scenes" role="group" aria-label="Scenes"></div></div>
+        <span class="gu-div top" aria-hidden="true"></span>
+        <div class="gu-row r2"><button class="gu-sq gu-hover" id="hb-home" type="button" aria-label="Whole home" title="Whole home"></button><span class="gu-div" aria-hidden="true"></span><div class="gu-times" id="hb-times" role="group" aria-label="Time of day"></div></div>
+      </div>
+      <!-- graphics: a round glass button beside the dock (above it on phones) and its glass menu (hero.js, gfx.js) -->
+      <div class="hb-gfx" id="hb-gfxwrap">
+        <div class="hb-gfxmenu gu-roomlist gx" id="hb-gfxmenu" role="menu" aria-label="Graphics" hidden></div>
+        <button class="hb-gfxbtn gx pill" id="hb-gfx" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="hb-gfxmenu" aria-label="Graphics" title="Graphics"></button>
+      </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // never leave the page behind its loader: a file that fails to arrive, or 25 seconds, lifts it
+  var lift = function () { document.body.classList.add('is-loaded'); };
+  setTimeout(lift, 25000);
+</script>
+<script type="module" src="hero.js" onerror="lift()"></script>
+</body>
+</html>
