@@ -11,7 +11,7 @@
 <link rel="preload" href="web/styles/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web/styles/site.css">
 <link rel="stylesheet" href="web/styles/glass-ui.css">
-<link rel="stylesheet" href="web/styles/bank.css">
+<link rel="stylesheet" href="web/styles/bank.css?v=4">
 <link rel="modulepreload" href="web/vendor/three/three.module.js">
 <script type="importmap">
 {
@@ -67,7 +67,7 @@
 
       <section class="bk-panel gx" id="panel" aria-live="polite">
         <div class="bk-idle" id="idle">
-          <p class="bk-hint" data-t="hint">Hover a zone to see a worked example. Click to keep it open.</p>
+          <p class="bk-hint"><span class="bk-hint__mouse" data-t="hint">Hover a zone to see a worked example. Click to keep it open.</span><span class="bk-hint__touch" data-t="hintTouch">Tap a zone of the bank to see a worked example.</span></p>
           <div class="bk-roll">
             <span class="bk-roll__t" data-t="rolloutTitle">Phased rollout</span>
             <ol id="rollout"></ol>
@@ -97,6 +97,6 @@
   window.addEventListener('error', lift);
   window.addEventListener('unhandledrejection', lift);
 </script>
-<script type="module" src="web/main.js?v=3" onerror="lift()"></script>
+<script type="module" src="web/main.js?v=4" onerror="lift()"></script>
 </body>
 </html>
