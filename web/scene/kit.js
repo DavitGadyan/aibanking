@@ -6,26 +6,57 @@ import { sphere, torus } from '../lib/geom.js';
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.84, metalness: 0, ...o });
 const glow = (color, k = 1.4) => new THREE.MeshStandardMaterial({ color: '#111', emissive: color, emissiveIntensity: k, roughness: 0.6 });
 
-export function createMats() {
+// Scanned CC0 surfaces (Poly Haven, see CREDITS.md). `userData.tile` is the
+// scan's size in metres; worldUV() lays the texture out in world space.
+const TEX = new URL('../assets/textures/', import.meta.url);
+const texCache = new Map();
+export function tiled(set, size, color, onLoad, o = {}) {
+  const load = (file, srgb) => {
+    const key = `${set}/${file}`;
+    if (!texCache.has(key)) {
+      const t = new THREE.TextureLoader().load(new URL(`${key}.jpg`, TEX).href, onLoad);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+      if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+      texCache.set(key, t);
+    }
+    return texCache.get(key);
+  };
+  const m = new THREE.MeshStandardMaterial({ color, map: load('color', true), normalMap: load('normal'), roughnessMap: load('roughness'), roughness: 1, metalness: 0, ...o });
+  m.userData.tile = size;
+  return m;
+}
+export function worldUV(mesh) {
+  const size = mesh.material.userData?.tile;
+  if (!size) return;
+  const g = mesh.geometry, p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv, o = mesh.position;
+  for (let i = 0; i < p.count; i++) {
+    const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
+    const x = p.getX(i) + o.x, y = p.getY(i) + o.y, z = p.getZ(i) + o.z;
+    if (ay >= ax && ay >= az) uv.setXY(i, x / size, z / size); else if (ax >= az) uv.setXY(i, z / size, y / size); else uv.setXY(i, x / size, y / size);
+  }
+  uv.needsUpdate = true;
+}
+
+export function createMats(onLoad) {
   return {
     contact: new THREE.MeshBasicMaterial({ color: 0, transparent: true, vertexColors: true, depthWrite: false }),
     plot: std('#2f2c29'),
-    asphalt: std('#2a2928', { roughness: 0.95 }),
-    pave: std('#8f887c'),
+    asphalt: tiled('concrete_floor_worn_001', 4.5, '#55524f', onLoad),
+    pave: tiled('concrete_floor_worn_001', 3.2, '#c9c2b6', onLoad),
     curb: std('#c9c2b5'),
     lane: std('#e6dfd0'),
-    grass: std('#6c9a45'),
+    grass: tiled('leafy_grass', 3, '#b9d596', onLoad),
     plinth: std('#cfc6b6'),
-    floor: std('#cdbfa8', { roughness: 0.7 }),
-    wall: std('#f1eadf'),
+    floor: tiled('wood_floor_worn', 2.4, '#cfc8be', onLoad),
+    wall: tiled('painted_plaster_wall', 3, '#f6efe4', onLoad),
     trim: std('#d6cdbd'),
-    partition: std('#e9e2d5'),
-    glass: new THREE.MeshStandardMaterial({ color: '#cfeaf2', transparent: true, opacity: 0.2, roughness: 0.08, depthWrite: false }),
-    wood: std('#c79b6b', { roughness: 0.6 }),
+    partition: tiled('painted_plaster_wall', 2, '#ece5d8', onLoad),
+    glass: new THREE.MeshPhysicalMaterial({ color: '#d9eef4', transparent: true, opacity: 0.16, roughness: 0.04, metalness: 0, envMapIntensity: 2.2, depthWrite: false }),
+    wood: tiled('wood_floor_worn', 1.6, '#e6d3b8', onLoad),
     woodDark: std('#8a6444', { roughness: 0.6 }),
     white: std('#f5f0e7'),
-    dark: std('#34302c', { roughness: 0.55 }),
-    metal: std('#a4a8ac', { roughness: 0.45, metalness: 0.2 }),
+    dark: std('#2c2a28', { roughness: 0.38, metalness: 0.35 }),
+    metal: std('#b4b8bc', { roughness: 0.28, metalness: 0.85 }),
     amber: std('#f2b766'),
     sofa: std('#dd7a3e', { roughness: 0.95 }),
     sofaBlue: std('#3f6f8f', { roughness: 0.95 }),
@@ -49,43 +80,56 @@ export function createMats() {
 
 // Realistic GLB props, when loaded (see assets.js). place() records where one
 // goes; bank.js adds the clones after the zone's merged meshes are built.
+// People come in pools ("seated", "staff", "customer", "guard" in the manifest)
+// and are dealt out in turn, so neighbours are different characters.
 const MODELS = new Map();
-export function setModels(models = {}) { MODELS.clear(); for (const [k, v] of Object.entries(models)) if (v) MODELS.set(k, v); }
-export const hasModel = (name) => MODELS.has(name);
-function place(b, name, x, z, rot = 0, { scale = 1, sx = 1, tint = null } = {}) {
+const POOLS = new Map();
+const dealt = new Map();
+export const actors = []; // placed people that idle: { obj, base, seated, phase }
+export function setModels(models = {}) {
+  MODELS.clear(); POOLS.clear(); dealt.clear(); actors.length = 0;
+  for (const [k, v] of Object.entries(models)) {
+    if (!v) continue;
+    MODELS.set(k, v);
+    const g = v.userData.group;
+    if (g) (POOLS.get(g) || POOLS.set(g, []).get(g)).push(k);
+  }
+}
+export const hasModel = (name) => MODELS.has(name) || POOLS.has(name);
+function deal(group) {
+  const pool = POOLS.get(group);
+  if (!pool) return null;
+  const i = dealt.get(group) || 0;
+  dealt.set(group, i + 1);
+  return pool[i % pool.length];
+}
+function place(b, name, x, z, rot = 0, { scale = 1, sx = 1, npc = null } = {}) {
   const model = MODELS.get(name);
   if (!model) return false;
   const local = new THREE.Matrix4().compose(new THREE.Vector3(x, 0, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rot), new THREE.Vector3(scale * sx, scale, scale));
-  (b.placements ||= []).push({ model, tint, matrix: b.m.clone().multiply(local) });
+  (b.placements ||= []).push({ model, npc, matrix: b.m.clone().multiply(local) });
   return true;
 }
-const tinted = new Map(); // one cloned material per (material, tint), shared by every instance
 export function addPlacements(b, group) {
   for (const p of b.placements || []) {
     const o = p.model.clone(true);
-    if (p.tint) o.traverse((m) => {
-      if (!m.isMesh) return;
-      const key = m.material.uuid + p.tint;
-      if (!tinted.has(key)) { const c = m.material.clone(); c.color.set(p.tint); tinted.set(key, c); }
-      m.material = tinted.get(key);
-    });
     o.matrix.copy(p.matrix); o.matrixAutoUpdate = false;
     group.add(o);
+    if (p.npc) actors.push({ obj: o, base: p.matrix.clone(), seated: p.npc === 'seated', phase: (actors.length * 2.399) % 6.283 });
   }
   b.placements = [];
 }
-// light tints so repeated figures don't read as clones
-const TINTS = [null, '#ffe9d6', '#dfe6ff', '#e9ffe4', '#f3dcc6', '#d9d2cc'];
 
 const pick = (list, i) => list[((i % list.length) + list.length) % list.length];
 
-// Local +z is the direction the person faces.
+// Local +z is the direction the person faces. role: 'customer' (default for
+// standing figures), 'staff' or 'guard'. Seated figures are always staff.
 export function person(b, M, x, z, rot = 0, o = {}) {
-  const { seated = false, shirt = 0, skin = 0, hair = 0, pants = 0, phone = null, scale = 1 } = o;
+  const { seated = false, shirt = 0, skin = 0, hair = 0, pants = 0, phone = null, scale = 1, role = 'customer' } = o;
   if (!o.plain) {
-    const name = seated ? 'seated' : (shirt + hair) % 2 ? 'woman' : 'man';
-    const size = scale * (0.97 + 0.015 * ((shirt + skin * 2 + hair) % 5));
-    if (place(b, name, x, z, rot, { scale: size, tint: pick(TINTS, shirt + skin * 3 + hair) })) return;
+    const name = deal(seated ? 'seated' : POOLS.has(role) ? role : role === 'guard' ? 'staff' : 'customer');
+    const size = scale * (0.975 + 0.012 * ((shirt + skin * 2 + hair) % 5));
+    if (name && place(b, name, x, z, rot, { scale: size, npc: seated ? 'seated' : 'standing' })) return;
   }
   const S = pick(M.shirt, shirt), K = pick(M.skin, skin), H = pick(M.hair, hair), P = pick(M.pants, pants);
   b.push(x, 0, z, rot, scale);
@@ -154,7 +198,7 @@ export function workstation(b, M, x, z, rot = 0, o = {}) {
   const step = 0.62;
   for (let i = 0; i < monitors; i++) monitor(b, M, (i - (monitors - 1) / 2) * step, 0.76, -0.14, 0, 0.56);
   b.box(M.dark, 0.36, 0.015, 0.13, 0, 0.76, 0.16, 0.005);
-  if (empty || !hasModel('seated')) chair(b, M, 0, 0.66, Math.PI); // the seated figure brings its own chair
+  chair(b, M, 0, 0.66, Math.PI);
   if (!empty) person(b, M, 0, 0.62, Math.PI, { seated: true, ...who });
   b.pop();
 }
@@ -173,6 +217,7 @@ export function sofa(b, M, x, z, rot = 0, w = 1.8, mat = null) {
 }
 
 export function plant(b, M, x, z, s = 1) {
+  if (place(b, 'plant', x, z, (x * 3.1 + z * 1.7) % 6.28, { scale: s })) return;
   b.push(x, 0, z, 0, s);
   b.cyl(M.pot, 0.2, 0.15, 0.36, 0, 0, 0, 12);
   b.cyl(M.trunk, 0.025, 0.03, 0.5, 0, 0.36, 0, 6);

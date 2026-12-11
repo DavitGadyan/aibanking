@@ -68,4 +68,10 @@ test('every language has the same interface strings and a switcher button, and t
 test('every model in the manifest exists on disk', () => {
   const manifest = JSON.parse(read('web/assets/models/manifest.json'));
   for (const [name, def] of Object.entries(manifest.models)) assert.ok(existsSync(new URL(`web/assets/models/${def.file}`, root)), `${name}: ${def.file}`);
+  for (const [name, def] of Object.entries(manifest.walkers || {})) {
+    assert.ok(existsSync(new URL(`web/assets/models/${def.file}`, root)), `${name}: ${def.file}`);
+    assert.match(read('web/scene/npc.js'), new RegExp(`\\n  ${def.route}: \\{`), `${name}: route ${def.route} missing`);
+  }
+  const groups = Object.values(manifest.models).map((m) => m.group).filter(Boolean);
+  for (const g of ['seated', 'staff', 'customer']) assert.ok(groups.filter((x) => x === g).length >= 3, `need at least three "${g}" figures`);
 });

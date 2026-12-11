@@ -13,7 +13,7 @@ const DEFAULT_LANG = 'ru';
 const wanted = params.get('lang') || store.get('bank.lang.v2') || DEFAULT_LANG;
 const lang = strings[wanted] ? wanted : DEFAULT_LANG;
 
-let stage = null, bank = null, fx = null;
+let stage = null, bank = null, fx = null, npcs = null;
 let hoverId = null, pinnedId = null, activeId = null, holding = false, clearTimer = 0;
 
 const ui = createUI({
@@ -22,7 +22,7 @@ const ui = createUI({
   onSelect: select,
   onReplay: () => { ui.setStage(-1, false); if (fx) fx.replay(onStage); else onStage(3, true); },
   onClose: () => { pinnedId = null; hoverId = null; resolve(); stage?.goHome(); },
-  onView: (what) => { if (!stage) return; if (what === 'in') stage.zoomBy(0.72); else if (what === 'out') stage.zoomBy(1.38); else stage.goHome(); },
+  onView: (what) => { if (!stage) return; if (what === 'in') stage.zoomBy(0.72); else if (what === 'out') stage.zoomBy(1.38); else if (what === 'motion') stage.setMotion(!stage.motion); else stage.goHome(); },
   onHold: (on) => { holding = on; if (on) clearTimeout(clearTimer); else setHover(null); },
   onLang: (next) => { store.set('bank.lang.v2', next); requestAnimationFrame(relayout); },
 });
@@ -63,9 +63,11 @@ function relayout() {
 }
 
 try {
-  const [{ createStage }, { buildBank }, { createFx }, { loadModels }] = await Promise.all([import('./scene/stage.js'), import('./scene/bank.js'), import('./scene/fx.js'), import('./scene/assets.js')]);
-  stage = createStage(document.getElementById('scene'), { reducedMotion });
-  bank = buildBank(await loadModels());
+  const [{ createStage }, { buildBank }, { createFx }, { loadModels, loadManifest }, { createNpcs }] = await Promise.all([import('./scene/stage.js'), import('./scene/bank.js'), import('./scene/fx.js'), import('./scene/assets.js'), import('./scene/npc.js')]);
+  const lite = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+  stage = createStage(document.getElementById('scene'), { reducedMotion, lite });
+  const manifest = await loadManifest();
+  bank = buildBank(await loadModels(manifest), { onChange: () => stage.requestRender() });
   stage.scene.add(bank.root);
   stage.setPicking(bank.hitRoot, [...bank.zones.values()].map((z) => ({ id: z.id, point: z.anchor })));
   fx = createFx(stage, bank, { reducedMotion });
@@ -74,6 +76,10 @@ try {
   stage.on('select', select);
   stage.setInsets(ui.insets());
   stage.requestRender();
+  stage.on('motion', (on) => ui.setMotion(on));
+  if (params.get('motion') === 'off' || lite) stage.setMotion(false); // phones start still; the play button starts it
+  ui.setMotion(stage.motion);
+  npcs = createNpcs(stage, { walkers: manifest.walkers });
 } catch (err) {
   console.error('[bank] 3D scene unavailable', err);
   document.body.classList.add('no-webgl');
@@ -94,4 +100,5 @@ window.__bank = {
   get state() { return { hoverId, pinnedId, activeId, playing: fx ? fx.playing : false, lang: ui.lang }; },
   zones: bank ? [...bank.zones.keys()] : [],
   hover: setHover, select, stage, fx,
+  get npcs() { return npcs ? npcs.count : 0; },
 };

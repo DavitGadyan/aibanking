@@ -36,17 +36,19 @@ function normalise(scene, def) {
   const root = new THREE.Group();
   root.add(inner);
   root.name = `model:${def.name}`;
+  root.userData.group = def.group || null;
   return root;
 }
 
-export async function loadModels({ timeout = 12000 } = {}) {
-  const out = {};
-  let manifest;
+export async function loadManifest() {
   try {
     const r = await fetch(new URL('manifest.json', BASE));
-    if (!r.ok) return out;
-    manifest = await r.json();
-  } catch { return out; }
+    return r.ok ? await r.json() : {};
+  } catch { return {}; }
+}
+
+export async function loadModels(manifest = {}, { timeout = 15000 } = {}) {
+  const out = {};
   const loader = new GLTFLoader();
   const late = new Promise((res) => setTimeout(res, timeout, null));
   await Promise.all(Object.entries(manifest.models || {}).map(async ([name, def]) => {

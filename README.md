@@ -13,4 +13,4 @@ npm test       # data and wiring checks
 - `web/data/`: products and interface text in Russian (the default), English and Armenian
 - `CONTRACT.md`: data shapes and the scene API · `CREDITS.md`: sources and licences
 
-Controls: drag to turn, right-drag or two fingers to pan, scroll or pinch to zoom. `?lang=en` or `?lang=hy` (Russian is the default), `?motion=reduce`.
+Controls: drag to turn, right-drag or two fingers to pan, scroll or pinch to zoom; the nav has zoom, reset and pause-movement buttons. URL options: `?lang=en` or `?lang=hy` (Russian is the default), `?motion=off`, `?motion=reduce`, `?quality=low|high`.

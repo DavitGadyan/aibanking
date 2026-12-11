@@ -24,7 +24,8 @@
     "viewLabel": "View",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
-    "resetView": "Reset view"
+    "resetView": "Reset view",
+    "motion": "Pause or play movement"
   },
   "ru": {
     "docTitle": "Централизованная AI-платформа",
@@ -51,7 +52,8 @@
     "viewLabel": "Вид",
     "zoomIn": "Приблизить",
     "zoomOut": "Отдалить",
-    "resetView": "Сбросить вид"
+    "resetView": "Сбросить вид",
+    "motion": "Пауза или запуск движения"
   },
   "hy": {
     "docTitle": "Կենտրոնացված AI հարթակ",
@@ -78,6 +80,7 @@
     "viewLabel": "Տեսք",
     "zoomIn": "Մոտեցնել",
     "zoomOut": "Հեռացնել",
-    "resetView": "Վերականգնել տեսքը"
+    "resetView": "Վերականգնել տեսքը",
+    "motion": "Դադարեցնել կամ միացնել շարժումը"
   }
 }

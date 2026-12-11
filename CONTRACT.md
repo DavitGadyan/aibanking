@@ -53,3 +53,11 @@ On demand: 0 frames while nothing changes, none while the tab is hidden. Pin pul
 ## 5. Models: `web/assets/models/manifest.json`
 
 `{ models: { name: { file, height | width | size: [x, y, z], rotY?, roughness? } } }`. Only listed files are requested. A model that fails to load is skipped and `kit.js` draws its code-built version.
+
+## v1.1 (2026-12-10): people, motion, quality
+
+- **Manifest groups.** A model may carry `"group": "seated" | "staff" | "customer" | "guard"`. `person()` deals figures from the pool for its role in turn, so neighbours differ. Seated figures are always staff; staff wear business dress.
+- **Walkers.** `manifest.walkers: { name: { file, route, height } }` are rigged GLBs with one walk clip. Routes live in `web/scene/npc.js` (`ROUTES`), in floor-plan metres, with a wait at each end. Walkers load in the background; the page never waits for them.
+- **Ambient motion.** A tick may return `'ambient'`. Ambient-only frames are capped near 30 fps, redraw shadows every third frame, stop when the tab is hidden, and are off with reduced motion, `?motion=off`, on phones by default, or after `stage.setMotion(false)` (the pause button). Section 4 now reads: 0 frames while idle **and motion is paused**.
+- **Quality tier.** `stage.quality` is `'low'` on integrated or software GPUs and phones (2048 shadows, three lamps, pixel ratio 1.5 at most), else `'high'`. `?quality=low|high` forces it. Still frames draw at full pixel ratio; while people move the ratio steps down if the loop falls under about 20 fps.
+- **Surfaces.** Materials made with `tiled(set, sizeInMetres, tint)` use world-space UVs (`worldUV`), so a scan keeps its real size on any box.

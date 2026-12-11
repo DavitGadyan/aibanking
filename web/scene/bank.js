@@ -2,13 +2,14 @@
 import * as THREE from 'three';
 import { Builder } from '../lib/geom.js';
 import { BUILDING, ENTRANCE, ZONES, zoneCenter } from './layout.js';
-import { createMats, setModels, addPlacements, hasModel, person, chair, monitor, desk, workstation, sofa, plant, tree, dbStack, rack, atm, cctv, totem, wallFrame, floorRing, wallSeg } from './kit.js';
+import { createMats, tiled, worldUV, setModels, addPlacements, hasModel, person, chair, monitor, desk, workstation, sofa, plant, tree, dbStack, rack, atm, cctv, totem, wallFrame, floorRing, wallSeg } from './kit.js';
 import { createScreen, createSign } from './screens.js';
 
 export const FLOOR = 0.22; // top of the building plinth
 const PAVE = 0.1;
 const Q = Math.PI / 4;
-const PAD_TONES = ['#b9a98c', '#9db0b3', '#b99a86', '#97a9bd', '#b3ae86', '#ad9cb3'];
+const PAD_TONES = ['#cfc6b8', '#bfcacc', '#cdbfb4', '#bcc6d2', '#cac7b4', '#c8bfcc'];
+const TILED_ZONES = new Set(['mobile', 'kyc', 'copilot', 'fraud', 'gateway']); // stone tiles; the rest get wood
 
 function buildShell(M, root) {
   const s = new Builder(M);
@@ -66,7 +67,6 @@ function buildShell(M, root) {
   wallSeg(s, P, 4.5, 3, 6.6, 3, lo); wallSeg(s, P, 7.8, 3, 10, 3, lo);
 
   // lobby: people passing through, a queue, plants
-  person(s, M, -0.7, 5.4, Math.PI * 0.95, { shirt: 5, skin: 1, hair: 0, pants: 0 });
   person(s, M, 2.5, 1.3, Math.PI / 2, { shirt: 3, skin: 0, hair: 1, pants: 1 });
   person(s, M, 3.3, 0.1, Math.PI / 2, { shirt: 4, skin: 2, hair: 0, pants: 2 });
   plant(s, M, 1.75, -0.5); plant(s, M, 3.95, 3.1, 0.9); plant(s, M, -2.0, 6.4, 0.9);
@@ -86,7 +86,9 @@ function buildShell(M, root) {
   person(s, M, 11.9, 4.4, 0, { shirt: 0, skin: 1, hair: 1, pants: 2 });
   s.pop();
 
-  root.add(s.build());
+  const shell = s.build();
+  shell.traverse((o) => { if (o.isMesh) worldUV(o); });
+  root.add(shell);
   addPlacements(s, root);
 
   const sign = createSign('AI BANK', 2.3, 0.42);
@@ -111,24 +113,24 @@ const FURNISH = {
     b.slab(M.gateGlow, 1.58, 2.25, 0.02, -4, 0, -3.4);
     for (const z of [-2.75, -2.35, -1.95]) b.slab(M.ledAmber, 0.5, 0.012, 0.1, -4, 0.005, z);
     b.box(M.white, 0.5, 1.0, 0.4, -3.0, 0, -2.3, 0.04); b.box(M.screen, 0.4, 0.02, 0.28, -3.0, 1.0, -2.3, 0.006);
-    person(b, M, -3.0, -1.75, Math.PI, { shirt: 2, skin: 0, hair: 1, pants: 0 });
+    person(b, M, -3.0, -1.75, Math.PI, { role: 'staff', shirt: 2, skin: 0, hair: 1, pants: 0 });
     rack(b, M, -5.0, -6.35, 0, 2); rack(b, M, -3.0, -6.35, 0, 6);
     screen(1.25, 1.0, -4, 2.45, -6.98, 0, 'wall');
   },
   aml(b, M, screen) {
     workstation(b, M, -1.25, -4.1, 0, { monitors: 2, who: { shirt: 0, skin: 2, hair: 0 } });
     workstation(b, M, 1.7, -4.1, 0, { monitors: 2, who: { shirt: 3, skin: 0, hair: 2 } });
-    person(b, M, 0.25, -2.3, Math.PI, { shirt: 6, skin: 1, hair: 3, pants: 0 });
+    person(b, M, 0.9, -2.5, Math.PI, { role: 'staff', shirt: 6, skin: 1, hair: 3, pants: 0 });
     plant(b, M, -2.05, -6.4, 0.9);
     screen(3.0, 1.5, 0.25, 2.2, -6.98, 0, 'wall');
   },
   pragma(b, M, screen) {
     for (const x of [4.15, 9.05]) { b.box(M.dark, 1.0, 1.3, 0.05, x, 1.2, -6.96, 0.02); b.box(M.screen, 0.88, 1.18, 0.012, x, 1.26, -6.93, 0.004); }
-    person(b, M, 4.6, -5.3, 0.5, { shirt: 4, skin: 0, hair: 0, pants: 0 });
+    person(b, M, 4.6, -5.3, 0.5, { role: 'staff', shirt: 4, skin: 0, hair: 0, pants: 0 });
     b.cyl(M.white, 0.12, 0.3, 0.71, 7.2, 0, -3.5, 16); b.cyl(M.wood, 1.0, 1.0, 0.05, 7.2, 0.71, -3.5, 28);
     for (const [i, a] of [0.5, -1.1, 2.4].entries()) {
       const px = 7.2 + 1.36 * Math.sin(a), pz = -3.5 + 1.36 * Math.cos(a);
-      if (!hasModel('seated')) chair(b, M, px, pz, a + Math.PI);
+      chair(b, M, px, pz, a + Math.PI);
       person(b, M, px, pz, a + Math.PI, { seated: true, shirt: i + 1, skin: i, hair: i + 1, pants: i });
       b.box(M.metal, 0.3, 0.015, 0.22, 7.2 + 0.62 * Math.sin(a), 0.76, -3.5 + 0.62 * Math.cos(a), 0.005, a);
     }
@@ -138,7 +140,7 @@ const FURNISH = {
     // the document store: a row of database servers along the back wall
     for (const [i, z] of [-0.35, 0.4, 1.15, 1.9, 2.65, 3.4].entries()) rack(b, M, -9.45, z, Math.PI / 2, i + 7);
     dbStack(b, M, -7.55, 0.2); dbStack(b, M, -7.55, 1.05, 0.85);
-    person(b, M, -8.55, 1.5, -Math.PI / 2, { shirt: 5, skin: 0, hair: 1, pants: 1 });
+    person(b, M, -8.55, 1.5, -Math.PI / 2, { role: 'staff', shirt: 5, skin: 0, hair: 1, pants: 1 });
     workstation(b, M, -8.3, 5.6, Math.PI, { who: { shirt: 1, skin: 2, hair: 0 } });
     b.box(M.paper, 0.3, 0.12, 0.22, -8.9, 0.76, 5.7, 0.01); b.box(M.paper, 0.3, 0.06, 0.22, -7.75, 0.76, 5.75, 0.01);
     b.box(M.wood, 0.5, 0.4, 0.4, -7.1, 0, 6.3, 0.02); b.box(M.wood, 0.5, 0.4, 0.4, -7.1, 0.4, 6.3, 0.02);
@@ -158,7 +160,7 @@ const FURNISH = {
   },
   marketing(b, M, screen) {
     workstation(b, M, -4.3, 5.5, 0, { w: 2.0, monitors: 2, who: { shirt: 1, skin: 0, hair: 2 } });
-    person(b, M, -3.15, 4.3, -2.3, { shirt: 3, skin: 2, hair: 0, pants: 2 });
+    person(b, M, -3.15, 4.3, -2.3, { role: 'staff', shirt: 3, skin: 2, hair: 0, pants: 2 });
     plant(b, M, -6.0, 6.45, 0.85);
     screen(1.4, 0.95, -5.85, 1.6, 3.7, Q, 'totem');
   },
@@ -182,7 +184,7 @@ const FURNISH = {
     b.box(M.white, 4.0, 1.05, 0.55, 7.5, 0, 1.0, 0.03); b.box(M.wood, 4.1, 0.05, 0.66, 7.5, 1.05, 1.0, 0.02);
     b.slab(M.glass, 0.04, 0.6, 0.5, 7.5, 1.1, 1.0);
     for (const [i, x] of [6.4, 8.6].entries()) {
-      if (!hasModel('seated')) chair(b, M, x, 0.25, 0);
+      chair(b, M, x, 0.25, 0);
       person(b, M, x, 0.25, 0, { seated: true, shirt: i ? 2 : 0, skin: i ? 2 : 0, hair: i, pants: 0 });
       monitor(b, M, x + 0.45, 1.1, 0.95, Math.PI, 0.5);
       person(b, M, x, 1.9, Math.PI, { shirt: i ? 5 : 1, skin: i ? 0 : 1, hair: i + 2, pants: i + 1 });
@@ -207,9 +209,9 @@ const FURNISH = {
   },
 };
 
-export function buildBank(models = {}) {
+export function buildBank(models = {}, { onChange = () => {} } = {}) {
   setModels(models);
-  const M = createMats();
+  const M = createMats(onChange);
   const root = new THREE.Group();
   const hitRoot = new THREE.Group(); // never rendered, only raycast
   const zones = new Map();
@@ -222,10 +224,15 @@ export function buildBank(models = {}) {
     const group = new THREE.Group();
     group.name = `zone:${def.id}`;
 
-    const padMat = new THREE.MeshStandardMaterial({ color: def.outdoor ? '#b8b1a4' : PAD_TONES[i % PAD_TONES.length], roughness: 0.95, emissive: '#000000', emissiveIntensity: 0 });
+    // the zone's floor: a scanned surface, tinted per zone; its emissive is the highlight
+    const padMat = def.outdoor ? tiled('concrete_floor_worn_001', 2.2, '#d6cfc2', onChange)
+      : TILED_ZONES.has(def.id) ? tiled('grey_tiles', 2.4, PAD_TONES[i % PAD_TONES.length], onChange)
+        : tiled('wood_floor_worn', 2.0, PAD_TONES[i % PAD_TONES.length], onChange);
+    padMat.emissive = new THREE.Color('#000000'); padMat.emissiveIntensity = 0;
     const pad = new THREE.Mesh(new THREE.BoxGeometry(w - 0.3, 0.03, d - 0.3), padMat);
     pad.position.set(cx, base + 0.015, cz);
     pad.receiveShadow = true;
+    worldUV(pad);
     group.add(pad);
 
     const zone = { id: def.id, def, group, pad, screen: null, center: new THREE.Vector3(cx, base, cz), anchor: new THREE.Vector3(cx, base + (def.outdoor ? 2.5 : 2.9), cz) };
@@ -239,7 +246,9 @@ export function buildBank(models = {}) {
       zone.screen = s;
     });
     b.pop();
-    group.add(b.build());
+    const built = b.build();
+    built.traverse((o) => { if (o.isMesh) worldUV(o); });
+    group.add(built);
     addPlacements(b, group);
     if (zone.screen) group.add(zone.screen.mesh);
     root.add(group);

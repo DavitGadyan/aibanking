@@ -1,13 +1,142 @@
 {
-  "note": "Realistic props generated with Higgsfield (GPT Image source picture, then SAM 3 3D Objects). See CREDITS.md. Remove an entry and the page falls back to the code-built version.",
+  "note": "Realistic props and people generated with Higgsfield (GPT Image source picture, then SAM 3 3D Objects; walkers rigged with Meshy). See CREDITS.md. Remove an entry and the page falls back to the code-built version.",
   "models": {
-    "rack": { "file": "rack.glb", "size": [0.7, 2.05, 0.92] },
-    "atm": { "file": "atm.glb", "height": 1.95 },
-    "desk": { "file": "desk.glb", "size": [1.7, 0.755, 0.8] },
-    "seated": { "file": "seated.glb", "height": 1.3, "roughness": 0.8 },
-    "woman": { "file": "woman.glb", "height": 1.66, "roughness": 0.8 },
-    "man": { "file": "man.glb", "height": 1.8, "roughness": 0.8 },
-    "sofa": { "file": "sofa.glb", "width": 1.9, "roughness": 0.9 },
-    "tree": { "file": "tree.glb", "height": 4.3, "roughness": 0.9 }
+    "rack": {
+      "file": "rack.glb",
+      "size": [
+        0.7,
+        2.05,
+        0.92
+      ]
+    },
+    "atm": {
+      "file": "atm.glb",
+      "height": 1.95
+    },
+    "desk": {
+      "file": "desk.glb",
+      "size": [
+        1.7,
+        0.755,
+        0.8
+      ]
+    },
+    "sofa": {
+      "file": "sofa.glb",
+      "width": 1.9,
+      "roughness": 0.9
+    },
+    "tree": {
+      "file": "tree.glb",
+      "height": 4.3,
+      "roughness": 0.9
+    },
+    "staff-manager": {
+      "file": "staff-manager.glb",
+      "group": "staff",
+      "height": 1.7,
+      "roughness": 0.8
+    },
+    "staff-senior": {
+      "file": "staff-senior.glb",
+      "group": "staff",
+      "height": 1.8,
+      "roughness": 0.8
+    },
+    "staff-officer": {
+      "file": "staff-officer.glb",
+      "group": "staff",
+      "height": 1.66,
+      "roughness": 0.8
+    },
+    "customer-woman": {
+      "file": "customer-woman.glb",
+      "group": "customer",
+      "height": 1.66,
+      "roughness": 0.8
+    },
+    "customer-senior": {
+      "file": "customer-senior.glb",
+      "group": "customer",
+      "height": 1.74,
+      "roughness": 0.8
+    },
+    "customer-student": {
+      "file": "customer-student.glb",
+      "group": "customer",
+      "height": 1.78,
+      "roughness": 0.8
+    },
+    "seated-1": {
+      "file": "seated-1.glb",
+      "group": "seated",
+      "height": 1.32,
+      "roughness": 0.8
+    },
+    "seated-2": {
+      "file": "seated-2.glb",
+      "group": "seated",
+      "height": 1.32,
+      "roughness": 0.8
+    },
+    "seated-3": {
+      "file": "seated-3.glb",
+      "group": "seated",
+      "height": 1.32,
+      "roughness": 0.8
+    },
+    "seated-4": {
+      "file": "seated-4.glb",
+      "group": "seated",
+      "height": 1.32,
+      "roughness": 0.8
+    },
+    "seated-5": {
+      "file": "seated-5.glb",
+      "group": "seated",
+      "height": 1.32,
+      "roughness": 0.8
+    },
+    "seated-6": {
+      "file": "seated-6.glb",
+      "group": "seated",
+      "height": 1.32,
+      "roughness": 0.8
+    },
+    "plant": {
+      "file": "plant.glb",
+      "height": 1.25,
+      "roughness": 0.9
+    },
+    "customer-coat": {
+      "file": "customer-coat.glb",
+      "group": "customer",
+      "height": 1.65,
+      "roughness": 0.8
+    },
+    "customer-polo": {
+      "file": "customer-polo.glb",
+      "group": "customer",
+      "height": 1.76,
+      "roughness": 0.8
+    },
+    "customer-denim": {
+      "file": "customer-denim.glb",
+      "group": "customer",
+      "height": 1.62,
+      "roughness": 0.8
+    }
+  },
+  "walkers": {
+    "banker": {
+      "file": "walk-banker.glb",
+      "route": "banker",
+      "height": 1.8
+    },
+    "guard": {
+      "file": "walk-guard.glb",
+      "route": "guard",
+      "height": 1.84
+    }
   }
 }

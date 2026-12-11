@@ -157,11 +157,12 @@ export function createUI({ features, rollout, strings, lang: startLang, onHover,
   $('case-replay').insertAdjacentHTML('afterbegin', icon('replay', 14));
   $('case-close').insertAdjacentHTML('afterbegin', icon('close', 14));
   $('brand-mark').innerHTML = icon('bank', 18, 1.8);
-  for (const b of document.querySelectorAll('[data-view]')) { b.innerHTML = icon({ in: 'plus', out: 'minus', home: 'home' }[b.dataset.view], 15, 1.9); b.addEventListener('click', () => onView(b.dataset.view)); }
+  for (const b of document.querySelectorAll('[data-view]')) { b.innerHTML = icon({ in: 'plus', out: 'minus', home: 'home', motion: 'pause' }[b.dataset.view], 15, 1.9); b.addEventListener('click', () => onView(b.dataset.view)); }
   renderText();
 
   return {
     setAnchors, setActive, setStage, insets,
+    setMotion(on) { const b = document.querySelector('[data-view=motion]'); if (!b) return; b.innerHTML = icon(on ? 'pause' : 'play', 15, 1.9); b.setAttribute('aria-pressed', !on); },
     invalidate() { rects = null; if (anchors) setAnchors(anchors); },
     reassign() { assigned = false; rects = null; },
     get lang() { return lang; },
