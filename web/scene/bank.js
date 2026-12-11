@@ -81,7 +81,7 @@ function buildShell(M, root) {
     s.box(M.woodDark, 0.2, 0.2, 0.5, 0, 0.22, 0, 0.08); s.box(M.woodDark, 0.17, 0.17, 0.2, 0, 0.36, 0.3, 0.06);
     for (const [dx, dz] of [[-0.07, -0.18], [0.07, -0.18], [-0.07, 0.18], [0.07, 0.18]]) s.cyl(M.woodDark, 0.03, 0.03, 0.24, dx, 0, dz, 6);
   });
-  person(s, M, -3.2, 11.0, -Math.PI / 2, { shirt: 2, skin: 2, hair: 0, pants: 1 });
+  person(s, M, -3.2, 11.7, -Math.PI / 2, { shirt: 2, skin: 2, hair: 0, pants: 1 });
   person(s, M, -0.4, 9.3, Math.PI, { shirt: 6, skin: 0, hair: 3, pants: 0 });
   person(s, M, 11.9, 4.4, 0, { shirt: 0, skin: 1, hair: 1, pants: 2 });
   s.pop();

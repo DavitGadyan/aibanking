@@ -2,6 +2,7 @@
 // to a geom.js Builder, which merges parts per material into a few meshes.
 import * as THREE from 'three';
 import { sphere, torus } from '../lib/geom.js';
+import { OUTFITS, tint } from './tint.js';
 
 const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.84, metalness: 0, ...o });
 const glow = (color, k = 1.4) => new THREE.MeshStandardMaterial({ color: '#111', emissive: color, emissiveIntensity: k, roughness: 0.6 });
@@ -81,7 +82,9 @@ export function createMats(onLoad) {
 // Realistic GLB props, when loaded (see assets.js). place() records where one
 // goes; bank.js adds the clones after the zone's merged meshes are built.
 // People come in pools ("seated", "staff", "customer", "guard" in the manifest)
-// and are dealt out in turn, so neighbours are different characters.
+// and are dealt out in turn, so neighbours are different characters. When a
+// pool runs out, the next copies of a character are mirrored and get another
+// outfit colour (tint.js), so repeats don't read as twins.
 const MODELS = new Map();
 const POOLS = new Map();
 const dealt = new Map();
@@ -101,18 +104,19 @@ function deal(group) {
   if (!pool) return null;
   const i = dealt.get(group) || 0;
   dealt.set(group, i + 1);
-  return pool[i % pool.length];
+  const k = i % pool.length, round = Math.floor(i / pool.length);
+  return { name: pool[k], sx: round % 2 ? -1 : 1, outfit: round ? OUTFITS[1 + ((round - 1) * 2 + k) % (OUTFITS.length - 1)] : null };
 }
-function place(b, name, x, z, rot = 0, { scale = 1, sx = 1, npc = null } = {}) {
+function place(b, name, x, z, rot = 0, { scale = 1, sx = 1, npc = null, outfit = null } = {}) {
   const model = MODELS.get(name);
   if (!model) return false;
   const local = new THREE.Matrix4().compose(new THREE.Vector3(x, 0, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rot), new THREE.Vector3(scale * sx, scale, scale));
-  (b.placements ||= []).push({ model, npc, matrix: b.m.clone().multiply(local) });
+  (b.placements ||= []).push({ model, npc, outfit, matrix: b.m.clone().multiply(local) });
   return true;
 }
 export function addPlacements(b, group) {
   for (const p of b.placements || []) {
-    const o = p.model.clone(true);
+    const o = tint(p.model.clone(true), p.outfit);
     o.matrix.copy(p.matrix); o.matrixAutoUpdate = false;
     group.add(o);
     if (p.npc) actors.push({ obj: o, base: p.matrix.clone(), seated: p.npc === 'seated', phase: (actors.length * 2.399) % 6.283 });
@@ -127,9 +131,9 @@ const pick = (list, i) => list[((i % list.length) + list.length) % list.length];
 export function person(b, M, x, z, rot = 0, o = {}) {
   const { seated = false, shirt = 0, skin = 0, hair = 0, pants = 0, phone = null, scale = 1, role = 'customer' } = o;
   if (!o.plain) {
-    const name = deal(seated ? 'seated' : POOLS.has(role) ? role : role === 'guard' ? 'staff' : 'customer');
-    const size = scale * (0.975 + 0.012 * ((shirt + skin * 2 + hair) % 5));
-    if (name && place(b, name, x, z, rot, { scale: size, npc: seated ? 'seated' : 'standing' })) return;
+    const who = deal(seated ? 'seated' : POOLS.has(role) ? role : role === 'guard' ? 'staff' : 'customer');
+    const size = scale * (0.96 + 0.02 * ((shirt + skin * 2 + hair) % 5));
+    if (who && place(b, who.name, x, z, rot, { scale: size, sx: who.sx, outfit: who.outfit, npc: seated ? 'seated' : 'standing' })) return;
   }
   const S = pick(M.shirt, shirt), K = pick(M.skin, skin), H = pick(M.hair, hair), P = pick(M.pants, pants);
   b.push(x, 0, z, rot, scale);
